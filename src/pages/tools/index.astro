@@ -1,0 +1,259 @@
+---
+import ManifestoLayout from '../../layouts/ManifestoLayout.astro';
+import ImageBadger from '../../tools/image-badger/ImageBadger.astro';
+import AssetKit from '../../tools/asset-kit/AssetKit.astro';
+import SnippetGenerator from '../../tools/snippet-generator/SnippetGenerator.astro';
+---
+
+<ManifestoLayout
+  title="Tools"
+  description="Free browser-based tools for applying the Made by Human attribution standard. Image badger, badge asset kit, and snippet generator. Nothing is uploaded; everything runs in your browser."
+>
+  <div class="tools-page">
+
+    <!-- ── Page header ──────────────────────────────────────── -->
+    <header class="tools-header">
+      <h1>Free Tools</h1>
+      <p class="tools-subtitle">
+        Apply the standard to your work. Everything runs in your browser —
+        nothing is uploaded, nothing is tracked.
+      </p>
+    </header>
+
+    <!-- ── Tool nav ─────────────────────────────────────────── -->
+    <nav class="tool-nav" aria-label="Tools">
+      <a href="#image-badger" class="tool-nav-item">Image Badger</a>
+      <a href="#asset-kit" class="tool-nav-item">Asset Kit</a>
+      <a href="#snippet-generator" class="tool-nav-item">Snippet Generator</a>
+    </nav>
+
+    <!-- ── Image Badger ─────────────────────────────────────── -->
+    <section id="image-badger" class="tool-section">
+      <div class="tool-section-intro">
+        <h2 class="tool-section-heading">Image Badger</h2>
+        <p class="tool-section-desc">
+          Add a Made by Human or Shaped by Human badge to any image. Processed entirely
+          in your browser using the Canvas API. Your image never leaves your device.
+        </p>
+        <ol class="tool-how-it-works">
+          <li>Drop or upload your image.</li>
+          <li>Choose your badge and style.</li>
+          <li>Download the composited image with claim metadata embedded.</li>
+        </ol>
+      </div>
+      <div class="tool-section-body">
+        <ImageBadger />
+      </div>
+    </section>
+
+    <!-- ── Asset Kit ────────────────────────────────────────── -->
+    <section id="asset-kit" class="tool-section">
+      <div class="tool-section-intro">
+        <h2 class="tool-section-heading">Asset Kit</h2>
+        <p class="tool-section-desc">
+          Download official badge artwork in SVG and PNG formats. Light, dark, and monochrome
+          variants. Use these on your website, in your documents, or anywhere you display
+          your attribution.
+        </p>
+      </div>
+      <div class="tool-section-body">
+        <AssetKit />
+      </div>
+    </section>
+
+    <!-- ── Snippet Generator ─────────────────────────────────── -->
+    <section id="snippet-generator" class="tool-section">
+      <div class="tool-section-intro">
+        <h2 class="tool-section-heading">Snippet Generator</h2>
+        <p class="tool-section-desc">
+          Generate ready-to-paste HTML or Markdown snippets. Include the badge image,
+          a link to the standard, and a machine-readable <code>meta</code> tag for
+          automated discovery.
+        </p>
+      </div>
+      <div class="tool-section-body">
+        <SnippetGenerator />
+      </div>
+    </section>
+
+    <!-- ── Technical transparency ───────────────────────────── -->
+    <section class="transparency-section">
+      <h2 class="transparency-heading">Technical transparency</h2>
+      <ul class="transparency-list">
+        <li>
+          <strong>100% client-side.</strong> All tools run as browser JavaScript — Canvas API,
+          Blob, FileReader. No HTTP requests are made to any server during tool usage.
+        </li>
+        <li>
+          <strong>No storage.</strong> Nothing is persisted to localStorage, IndexedDB,
+          cookies, or any remote store.
+        </li>
+        <li>
+          <strong>No tracking.</strong> No analytics scripts run on this page. See the
+          <a href="/legal/privacy">Privacy Policy</a> for full details.
+        </li>
+        <li>
+          <strong>Open source.</strong> The full source code for this site and all tools
+          is available on <a href="https://github.com/iOSonntag/made-by-human" rel="noopener noreferrer" target="_blank">GitHub</a>.
+          Audit, fork, or contribute.
+        </li>
+      </ul>
+    </section>
+
+  </div>
+</ManifestoLayout>
+
+<style>
+  .tools-page {
+    max-width: var(--container-content);
+    margin: 0 auto;
+    padding: var(--space-16) var(--space-6) var(--space-24);
+  }
+
+  /* ── Header ──────────────────────────────────────────────── */
+
+  .tools-header {
+    max-width: 52ch;
+    margin-bottom: var(--space-12);
+  }
+
+  .tools-header h1 {
+    margin-bottom: var(--space-4);
+  }
+
+  .tools-subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-ink-muted);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* ── Tool nav ─────────────────────────────────────────────── */
+
+  .tool-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-16);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-1);
+  }
+
+  .tool-nav-item {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-bottom: none;
+    transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+    margin-bottom: -1px;
+  }
+
+  .tool-nav-item:hover {
+    color: var(--color-coral);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  /* ── Tool sections ───────────────────────────────────────── */
+
+  .tool-section {
+    margin-bottom: var(--space-24);
+    scroll-margin-top: var(--space-8);
+  }
+
+  .tool-section-intro {
+    max-width: 64ch;
+    margin-bottom: var(--space-8);
+  }
+
+  .tool-section-heading {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin-bottom: var(--space-3);
+    color: var(--color-ink);
+    font-style: normal;
+    border-bottom: 2px solid var(--color-coral);
+    padding-bottom: var(--space-2);
+    display: inline-block;
+  }
+
+  .tool-section-desc {
+    font-size: var(--text-base);
+    color: var(--color-ink-muted);
+    line-height: 1.75;
+    margin: var(--space-4) 0 0;
+  }
+
+  .tool-how-it-works {
+    margin: var(--space-5) 0 0;
+    padding-left: var(--space-6);
+    list-style: decimal;
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+    line-height: 1.8;
+  }
+
+  .tool-how-it-works li {
+    margin-bottom: var(--space-1);
+  }
+
+  .tool-section-body {
+    margin-top: var(--space-6);
+  }
+
+  /* ── Transparency section ────────────────────────────────── */
+
+  .transparency-section {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-12);
+    margin-top: var(--space-8);
+  }
+
+  .transparency-heading {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-bottom: var(--space-6);
+    color: var(--color-ink);
+    font-style: normal;
+  }
+
+  .transparency-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 64ch;
+  }
+
+  .transparency-list li {
+    display: flex;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: 1.7;
+  }
+
+  .transparency-list li::before {
+    content: '✓';
+    color: var(--color-moss);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .transparency-list strong {
+    color: var(--color-ink);
+  }
+
+  .transparency-list a {
+    color: var(--color-coral);
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+interface Props {
+  align?: 'left' | 'center';
+  class?: string;
+}
+const { align = 'center', class: className } = Astro.props;
+---
+<section class:list={['cta-section', `cta-section--${align}`, className]}>
+  <div class="cta-inner">
+    <slot name="heading" />
+    <div class="cta-body">
+      <slot />
+    </div>
+    <div class="cta-actions">
+      <slot name="actions" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    background: var(--color-coral-light);
+    border: 1px solid color-mix(in srgb, var(--color-coral) 25%, transparent);
+    border-radius: var(--radius-lg);
+    padding: var(--space-12) var(--space-12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-peach) 30%, transparent), transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .cta-section--center .cta-inner {
+    align-items: center;
+    text-align: center;
+  }
+
+  .cta-section--left .cta-inner {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .cta-body {
+    font-size: var(--text-lg);
+    color: var(--color-ink-muted);
+    max-width: 55ch;
+    line-height: 1.65;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .cta-section--center .cta-actions {
+    justify-content: center;
+  }
+
+  @media (max-width: 640px) {
+    .cta-section {
+      padding: var(--space-8);
+    }
+  }
+</style>

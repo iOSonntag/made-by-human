@@ -1,0 +1,116 @@
+---
+import ManifestoLayout from '../layouts/ManifestoLayout.astro';
+import FaqList from '../components/sections/FaqList.astro';
+
+const faqItems = [
+  {
+    question: "Isn't this unverifiable? Anyone can lie.",
+    answer: "Yes, it's unverifiable — by design. The value is in the precision of the promise, not its enforcement. When someone lies about a precisely defined claim, the social cost of that lie is much higher than lying about a vague one. 'I made this myself' said to a friend is different from 'this work contains no AI-generated or AI-transformed content, as defined in the Made by Human Attribution Standard v1.0.' The second claim is falsifiable by anyone who reads the definition. The absence of verification is also our lowest-possible attack surface: there is nothing to be hacked, no registry to subvert, no database to leak. We believe trust is earned, not certified.",
+  },
+  {
+    question: "Why only two badges? Why not more tiers?",
+    answer: "Precision is the point. A 'mostly AI' tier would immediately raise questions — mostly which parts? 60%? 80%? We refuse that path. The absence of a badge is the third tier. No badge means nothing is claimed. Two marks with bright-line definitions are more useful than four marks with fuzzy ones. If you cannot honestly apply either mark, do not apply one. We will never add a third badge.",
+  },
+  {
+    question: "Is this anti-AI?",
+    answer: "Not at all. Shaped by Human exists precisely because AI-as-a-tool can carry a human's creative intent. We are against misattribution. An AI-generated work presented as human work is dishonest; a human-directed work made with AI tools is an honest use of those tools. The enemy is confusion, not the technology. We used AI tools extensively in building this site and badge it Shaped by Human.",
+  },
+  {
+    question: "What's the difference between research and generation?",
+    answer: "Research is asking AI a question and then formulating your own answer. Generation is having AI produce part of the artifact. Under Made by Human: you can ask an AI 'what is the capital of France?' and include your own sentence about Paris. You cannot ask it to 'write a paragraph about Paris' and include that paragraph. The test is always whether the final content was decided by you or by the AI.",
+  },
+  {
+    question: "Do I need permission to use the badges?",
+    answer: "No. They are free for any truthful use, including commercial use. The only requirement is that the claim is accurate under this standard. Using a badge for a false claim violates the usage license. No account, application, or approval is needed for a truthful claim.",
+  },
+  {
+    question: "What version of the standard does my badge refer to?",
+    answer: "The version current at the time you apply the badge. If the standard later changes, your badge remains valid under the version it was issued against. Machine-readable claims (HTML meta tags and JSON-LD) include the version in the claim URI, so the exact version is always recoverable from the metadata.",
+  },
+  {
+    question: "What counts as 'continuous creative control' for Shaped by Human?",
+    answer: "It's not about how many prompts you fired — it's about granularity and ownership. Did you make creative decisions about every meaningful part of the work? Did you select, reject, and refine until the output matched your own vision at a granular level? If yes, it qualifies. If you gave a detailed prompt and published the first coherent result, that is commissioning, not creating. The honest question to ask yourself: could you describe the creative choices that shaped each part of the work? If yes, you directed it. If the AI decided and you approved, you commissioned it.",
+  },
+  {
+    question: "Can I use this for code? Software is made by AI all the time now.",
+    answer: "Yes — developers are a large and underserved audience for this claim. Made by Human means you wrote the code: you decided the logic, formulated the expressions, and typed (or dictated) each function yourself. Shaped by Human means you directed, understood, and took creative and technical responsibility for the code, even if an AI generated the first draft. You can explain every decision. You modified and shaped the output until it reflected your architecture and intent. Using Copilot suggestions verbatim without understanding them does not qualify for either mark.",
+  },
+  {
+    question: "Why is spell-check allowed under Made by Human?",
+    answer: "Spell-check corrects your words; it does not generate words. The test is whether an AI system decided what part of the content is. A spell-checker's suggestion is your word spelled correctly — it is correcting a transcription error. The content decision was yours; the spell-checker is a mechanical correction tool. Contrast this with a grammar tool that rewrites your sentence: if the rewrite is generative (inventing phrasing), it does not qualify. If it only fixes agreement or punctuation, it does.",
+  },
+  {
+    question: "Is this related to C2PA / Content Credentials?",
+    answer: "Complementary, not competing. C2PA proves where a file came from — it provides cryptographic provenance metadata, a tamper-evident record of the tools and processes used to create a file. Our badges state how it was made — they are a human author's self-declaration about the nature of their creative contribution. You can and should use both. The badge tool embeds XMP metadata in a separate field designed to coexist with C2PA Content Credentials without interfering with C2PA provenance chains.",
+  },
+];
+---
+
+<ManifestoLayout
+  title="Frequently Asked Questions"
+  description="The hard questions about the Made by Human Attribution Standard, answered plainly."
+>
+  <div class="faq-page">
+
+    <header class="faq-page__header">
+      <h1>Frequently Asked Questions</h1>
+      <p class="faq-page__subtitle">The hard questions, answered plainly.</p>
+    </header>
+
+    <div class="faq-page__body">
+      <FaqList items={faqItems} />
+    </div>
+
+    <footer class="faq-page__footer">
+      <p>
+        Something not answered here?
+        The <a href="/standard/v1.0">full standard</a> has the normative definitions.
+        The <a href="/about">about page</a> has context on what this initiative is — and is not.
+      </p>
+    </footer>
+
+  </div>
+</ManifestoLayout>
+
+<style>
+  .faq-page {
+    max-width: var(--local-max-width, 76ch);
+    margin: 0 auto;
+    padding: var(--space-16) var(--space-6) var(--space-24);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .faq-page__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .faq-page__subtitle {
+    font-size: var(--text-xl);
+    color: var(--color-ink-muted);
+    line-height: 1.5;
+    margin: 0;
+    font-style: italic;
+  }
+
+  .faq-page__body {
+    /* Full-width to avoid conflict with manifesto max-width */
+  }
+
+  .faq-page__footer {
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-base);
+    color: var(--color-ink-muted);
+    line-height: 1.7;
+  }
+
+  .faq-page__footer a {
+    color: var(--color-coral);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

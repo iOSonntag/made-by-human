@@ -1,0 +1,90 @@
+---
+const rows = [
+  {
+    initiative: 'Not By AI (notbyai.fyi)',
+    what: '"≥90% human" badge; commercial use requires paid subscription',
+    howWeDiffer: 'True 100% bright line, a second tier for AI-as-tool, free including commercial use, versioned specification.',
+  },
+  {
+    initiative: "Authors Guild",
+    what: 'Registry-backed certification mark for books, US only',
+    howWeDiffer: 'All media, worldwide, no registry, no fees. Their de minimis carve-out validates our bright line. Note: their badge name is trademarked — we do not use it as a label.',
+  },
+  {
+    initiative: 'C2PA / Content Credentials',
+    what: 'Cryptographic provenance metadata embedded in files',
+    howWeDiffer: 'Complementary, not competing. C2PA proves where a file came from; our badges state how it was made. The image tool is designed to coexist with C2PA.',
+  },
+];
+---
+<div class="prior-art-table-wrap">
+  <table class="prior-art-table">
+    <thead>
+      <tr>
+        <th>Initiative</th>
+        <th>What it is</th>
+        <th>How we differ</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <td class="initiative-name">{row.initiative}</td>
+          <td>{row.what}</td>
+          <td>{row.howWeDiffer}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .prior-art-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .prior-art-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    background: var(--color-paper);
+  }
+
+  .prior-art-table th {
+    background: var(--color-surface-2);
+    padding: var(--space-3) var(--space-5);
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .prior-art-table td {
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+    line-height: 1.65;
+    color: var(--color-ink);
+  }
+
+  .prior-art-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .prior-art-table tr:hover td {
+    background: var(--color-surface);
+  }
+
+  .initiative-name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--color-ink) !important;
+  }
+</style>

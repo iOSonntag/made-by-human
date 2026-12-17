@@ -1,0 +1,454 @@
+---
+import ManifestoLayout from '../../layouts/ManifestoLayout.astro';
+import BadgeArt from '../../components/badges/BadgeArt.astro';
+import Callout from '../../components/ui/Callout.astro';
+import FaqList from '../../components/sections/FaqList.astro';
+import Button from '../../components/ui/Button.astro';
+
+const faqItems = [
+  {
+    question: 'What does "granular level" mean in practice?',
+    answer: 'It means you made creative decisions about effectively every meaningful part of the work — not just the overall direction. You selected, rejected, re-prompted, and refined until each part matched your own vision. If you can point to significant sections of the work and say "the AI decided this and I accepted it," that part was not under granular human control.',
+  },
+  {
+    question: 'I wrote a very detailed prompt. Does that qualify?',
+    answer: 'Not on its own. Prompting is commissioning, not creating — however detailed and personal the prompt. The qualifying pattern is what you do after the first output: did you work it over iteratively, region by region, line by line, until the result was yours in every part?',
+  },
+  {
+    question: 'What is the stricter rule for written text?',
+    answer: 'AI-drafted text may not be adopted wholesale. The final wording of published text must have passed through your own hand — you must have rewritten it in your own voice. AI suggestions may inform your text, but the sentences as published must be your formulation, not the AI\'s with light edits.',
+  },
+  {
+    question: 'Does this qualify if I used AI to generate options and then chose one?',
+    answer: 'Choosing from a menu of AI-generated options is closer to commissioning than creating. Shaped by Human requires that the human directed the creative decisions — not that the human selected a result that the AI generated without further direction. The test is whether the creative decisions were yours.',
+  },
+  {
+    question: 'Does this apply to AI-assisted coding?',
+    answer: 'Yes. Shaped by Human qualifies when you are the decision-maker for every meaningful part of the code: you understand what it does, you directed its structure, you chose to use (or modify) each AI suggestion with full comprehension. Copy-pasting AI-generated functions without understanding them does not qualify.',
+  },
+];
+
+const mediums = [
+  {
+    name: 'Text',
+    qualifies: 'Using AI suggestions as a starting point, then rewriting the material in your own voice until the wording is entirely yours. AI informs your thinking; you formulate the sentences.',
+    doesNotQualify: 'Publishing AI-drafted text with light copy-edits. The wording must pass through the author\'s own hand — not merely be approved.',
+  },
+  {
+    name: 'Images',
+    qualifies: 'Iterative region-by-region refinement: generating an image, then working through it area by area — selecting, re-prompting, and refining each section until the whole reflects your vision.',
+    doesNotQualify: 'One-shot prompt + publish, or minimal post-processing. The creative direction must be granular and continuous, not a single commissioning gesture.',
+  },
+  {
+    name: 'Music & Audio',
+    qualifies: 'Directing AI-generated stems, arrangement, or mixing decisions under continuous creative control — selecting, rejecting, and re-directing outputs until they match your artistic intent.',
+    doesNotQualify: 'Accepting the first generated output, or directing only at a high level without granular involvement in the result.',
+  },
+  {
+    name: 'Video',
+    qualifies: 'Scene-by-scene AI generation with human selection, rejection, re-prompting, and editorial direction at each stage — the human is the decision-maker at every cut.',
+    doesNotQualify: 'Automated video generation with minimal human intervention. Publishing the first output with only cosmetic edits.',
+  },
+  {
+    name: 'Code',
+    qualifies: 'Reviewing, directing, and modifying AI-generated suggestions as the decision-maker — understanding each piece, rewriting where needed, and taking responsibility for the final logic.',
+    doesNotQualify: 'Copy-pasting AI-generated functions without understanding them. Accepting AI output because it appears to work, without genuine creative and intellectual ownership.',
+  },
+];
+---
+
+<ManifestoLayout
+  title="Shaped by Human — The Honored Standard"
+  description="The Shaped by Human self-declaration mark: human-directed, AI as a tool. The work reflects the creator's spirit, intent, and creative decisions at a granular level. A living standard."
+>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PAGE HEADER
+  ══════════════════════════════════════════════════════════════ -->
+  <div class="page-header">
+    <div class="page-header-inner container">
+      <div class="page-header-text">
+        <div class="header-meta">
+          <span class="tier-label">Honored Standard</span>
+          <span class="living-pill">
+            <span class="living-dot" aria-hidden="true"></span>
+            Living Standard &mdash; v1.0
+          </span>
+        </div>
+        <h1 class="page-title">Shaped by Human</h1>
+        <p class="page-subtitle">
+          Human-directed. AI as a tool. The work reflects the creator&rsquo;s vision at a granular level.
+        </p>
+        <a href="/tools" class="get-badge-link">Ready to declare? Get the badge &rarr;</a>
+      </div>
+      <div class="page-header-badge">
+        <BadgeArt badge="shapedByHuman" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       THE CLAIM
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="content-section">
+    <div class="container">
+      <div class="prose-wide">
+
+        <h2>What does this badge mean?</h2>
+        <p>
+          The artifact reflects the spirit, intent, and creative decisions of its human author at a granular level — <strong>AI executed, the human directed</strong>. The work may be 100% AI-rendered.
+        </p>
+        <p>
+          Normative principle: AI was used as a tool under continuous human creative control. The human made creative decisions throughout — selecting, rejecting, re-prompting, and refining until the output matched their own vision. The human is the author. The AI is the instrument.
+        </p>
+
+        <!-- THE TEST -->
+        <h2>The test</h2>
+
+        <div class="two-col-callouts">
+          <Callout type="warning" title="Does not qualify">
+            A prompt, however rich or personal, fired once (or a few times) and published. Prompting alone is <em>commissioning</em>, not creating. The quality or length of the prompt does not change this.
+          </Callout>
+          <Callout type="tip" title="Qualifies — an example">
+            An artist generates an image, then works it region by region — selecting small areas, re-generating each until it matches their vision, across effectively the whole canvas — until the result is theirs in every part.
+          </Callout>
+        </div>
+
+        <!-- WRITTEN TEXT RULE -->
+        <h2>Stricter rule for written text</h2>
+
+        <Callout type="info" title="Written text rule">
+          AI-drafted text may not be adopted wholesale. The final wording must have passed through the author&rsquo;s own hand. AI suggestions may inform and inspire the text, but the text as published must be the author&rsquo;s own formulation — not the AI&rsquo;s output lightly edited.
+        </Callout>
+
+        <p>
+          This rule is stricter than for other media because written language is the most direct expression of an author&rsquo;s voice. When the words on the page are not yours, the attribution &ldquo;shaped by human&rdquo; is strained beyond its meaning.
+        </p>
+
+        <!-- PER MEDIUM -->
+        <h2>Per-medium guidance</h2>
+
+        <div class="medium-grid">
+          {mediums.map((m) => (
+            <div class="medium-item">
+              <h4 class="medium-name">{m.name}</h4>
+              <div class="medium-row">
+                <span class="medium-icon medium-icon--yes" aria-label="Qualifies">&#10003;</span>
+                <p class="medium-text"><strong>Qualifies:</strong> {m.qualifies}</p>
+              </div>
+              <div class="medium-row">
+                <span class="medium-icon medium-icon--no" aria-label="Does not qualify">&#10007;</span>
+                <p class="medium-text"><strong>Does not qualify:</strong> {m.doesNotQualify}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <Callout type="note" title="Self-declaration mark">
+          This badge is not a certification. It is a self-declaration mark — a promise you make to your audience, with a precisely defined meaning. No authority verifies or endorses your claim. The value is in the precision of the promise.
+        </Callout>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       LIVING STANDARD NOTICE
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="content-section living-section">
+    <div class="container">
+      <div class="prose-wide">
+
+        <div class="living-notice-header">
+          <span class="living-pill living-pill--lg">
+            <span class="living-dot" aria-hidden="true"></span>
+            Living Standard &mdash; v1.0
+          </span>
+        </div>
+
+        <h2 class="living-heading">Shaped by Human is a living standard.</h2>
+        <p>
+          As AI tools evolve, so does the definition of meaningful human direction — what counted as granular creative control in 2024 may need revisiting as tools change the cost and nature of iteration. Each version is numbered, and a badge claim refers to the standard version current when it was applied. <strong>Version 1.0 is the current version.</strong>
+        </p>
+        <p>
+          Made by Human, by contrast, is a stable standard. Its definition does not need to evolve: no AI output is no AI output.
+        </p>
+        <p>
+          Community discussion will shape future versions. If you have a case study, an edge case, or a proposed clarification, the process for contributing will be announced here.
+        </p>
+
+        <Callout type="info" title="Future community process">
+          We are designing a community process for evolving this definition. Announcements will appear here. In the meantime, the version 1.0 definition applies. Future versions will be backward-compatible where possible — a v1.0 badge claim will always be interpretable against the v1.0 definition.
+        </Callout>
+
+        <div class="cta-row">
+          <Button href="/tools" variant="primary" size="md">Ready to declare? &rarr;</Button>
+          <Button href="/standard" variant="secondary" size="md">Read the standard &rarr;</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       FAQ
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="content-section faq-section">
+    <div class="container">
+      <h2 class="faq-heading">Frequently asked</h2>
+      <div class="faq-wrap">
+        <FaqList items={faqItems} />
+      </div>
+    </div>
+  </section>
+
+</ManifestoLayout>
+
+<style>
+  .container {
+    max-width: var(--container-content);
+    margin: 0 auto;
+    padding: 0 var(--space-8);
+  }
+
+  /* ── Page header ──────────────────────────────────────────────── */
+  .page-header {
+    background: color-mix(in srgb, var(--color-moss) 5%, var(--color-surface));
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-16) 0;
+  }
+
+  .page-header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .tier-label {
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--color-moss);
+  }
+
+  .living-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--color-moss);
+    background: color-mix(in srgb, var(--color-moss) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-moss) 28%, transparent);
+    border-radius: var(--radius-full);
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .living-pill--lg {
+    font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .living-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-moss);
+    flex-shrink: 0;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.45; }
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-4xl), 6vw, var(--text-6xl));
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-4);
+    line-height: 1.05;
+  }
+
+  .page-subtitle {
+    font-size: var(--text-xl);
+    color: var(--color-ink-muted);
+    line-height: 1.55;
+    margin: 0 0 var(--space-5);
+    max-width: 52ch;
+  }
+
+  .get-badge-link {
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--color-moss);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .get-badge-link:hover {
+    color: color-mix(in srgb, var(--color-moss) 70%, var(--color-ink));
+  }
+
+  /* ── Content sections ─────────────────────────────────────────── */
+  .content-section {
+    padding: var(--space-16) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .prose-wide {
+    max-width: 800px;
+  }
+
+  .prose-wide h2 {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-2xl), 3vw, var(--text-3xl));
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: var(--space-12) 0 var(--space-5);
+    letter-spacing: -0.01em;
+    border-bottom: none;
+  }
+
+  .prose-wide h2:first-child { margin-top: 0; }
+
+  .prose-wide p {
+    font-size: var(--text-lg);
+    line-height: 1.78;
+    color: var(--color-ink-muted);
+    margin-bottom: var(--space-5);
+  }
+
+  .prose-wide strong { color: var(--color-ink); font-weight: 600; }
+  .prose-wide em { font-style: italic; }
+  .prose-wide a { color: var(--color-coral); }
+  .prose-wide a:hover { color: var(--color-clay); }
+
+  /* Two-column callout grid */
+  .two-col-callouts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    margin: var(--space-6) 0;
+  }
+
+  .two-col-callouts :global(.callout) { margin: 0; }
+
+  @media (max-width: 640px) {
+    .two-col-callouts { grid-template-columns: 1fr; }
+  }
+
+  /* Per-medium grid */
+  .medium-grid {
+    display: flex;
+    flex-direction: column;
+    margin: var(--space-5) 0 var(--space-10);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .medium-item {
+    padding: var(--space-5) var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-paper);
+  }
+
+  .medium-item:last-child { border-bottom: none; }
+
+  .medium-name {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-3);
+  }
+
+  .medium-row {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+    align-items: flex-start;
+  }
+
+  .medium-icon {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .medium-icon--yes { color: var(--color-moss); }
+  .medium-icon--no  { color: var(--color-coral); }
+
+  .medium-text {
+    font-size: var(--text-sm);
+    line-height: 1.62;
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  .medium-text strong { color: var(--color-ink); font-weight: 600; }
+
+  /* ── Living standard section ──────────────────────────────────── */
+  .living-section {
+    background: color-mix(in srgb, var(--color-moss) 4%, var(--color-surface));
+    border-top: 1px solid color-mix(in srgb, var(--color-moss) 15%, transparent);
+  }
+
+  .living-notice-header {
+    margin-bottom: var(--space-6);
+  }
+
+  .living-heading {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-2xl), 3vw, var(--text-3xl));
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-5);
+    letter-spacing: -0.01em;
+    border-bottom: none;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+
+  /* ── FAQ ──────────────────────────────────────────────────────── */
+  .faq-section { background: var(--color-surface); }
+
+  .faq-heading {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-2xl), 3vw, var(--text-3xl));
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-8);
+  }
+
+  .faq-wrap { max-width: 760px; }
+
+  @media (max-width: 768px) {
+    .page-header-inner {
+      grid-template-columns: 1fr;
+    }
+    .page-header-badge { order: -1; }
+  }
+</style>

@@ -1,0 +1,1005 @@
+---
+import StandardLayout from '../../layouts/StandardLayout.astro';
+import AttributionMeta from '../../components/seo/AttributionMeta.astro';
+import Callout from '../../components/ui/Callout.astro';
+import { SITE_ORIGIN } from '../../lib/site';
+import { CLAIM_IDS } from '../../lib/claims';
+---
+
+<AttributionMeta claimId={CLAIM_IDS.shapedByHuman} />
+
+<StandardLayout
+  title="Made by Human Attribution Standard"
+  description="The normative definition of the Made by Human and Shaped by Human self-declaration marks. Version 1.0, published 2026-06-20."
+  version="v1.0"
+>
+
+  <!-- Document header block -->
+  <div class="doc-meta-block">
+    <table class="doc-meta-table">
+      <tbody>
+        <tr>
+          <th scope="row">Title</th>
+          <td>Made by Human Attribution Standard</td>
+        </tr>
+        <tr>
+          <th scope="row">Version</th>
+          <td>1.0</td>
+        </tr>
+        <tr>
+          <th scope="row">Published</th>
+          <td>2026-06-20</td>
+        </tr>
+        <tr>
+          <th scope="row">Status (Made by Human)</th>
+          <td><span class="status-pill status-pill--stable">Stable</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Status (Shaped by Human)</th>
+          <td><span class="status-pill status-pill--living">Living Standard</span></td>
+        </tr>
+        <tr>
+          <th scope="row">License</th>
+          <td>
+            <a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="noreferrer">CC BY-ND 4.0</a>
+            — verbatim redistribution permitted; modified copies may not be presented as this standard.
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Canonical URL</th>
+          <td><code>{SITE_ORIGIN}/standard/v1.0</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Table of contents -->
+  <nav class="toc" aria-label="Table of contents">
+    <h2 class="toc__heading">Contents</h2>
+    <ol class="toc__list">
+      <li><a href="#preamble">1. Preamble</a></li>
+      <li>
+        <a href="#definitions">2. Definitions</a>
+        <ol>
+          <li><a href="#made-by-human">2.1 Made by Human</a></li>
+          <li><a href="#shaped-by-human">2.2 Shaped by Human</a></li>
+        </ol>
+      </li>
+      <li>
+        <a href="#annexes">3. Per-Medium Annexes</a>
+        <ol>
+          <li><a href="#annex-text">3.1 Text</a></li>
+          <li><a href="#annex-images">3.2 Images</a></li>
+          <li><a href="#annex-audio">3.3 Music and Audio</a></li>
+          <li><a href="#annex-video">3.4 Video</a></li>
+          <li><a href="#annex-code">3.5 Code</a></li>
+        </ol>
+      </li>
+      <li>
+        <a href="#machine-readable">4. Machine-Readable Claim Formats</a>
+        <ol>
+          <li><a href="#format-meta">4.1 HTML Meta Tag</a></li>
+          <li><a href="#format-jsonld">4.2 JSON-LD</a></li>
+          <li><a href="#format-xmp">4.3 Image XMP</a></li>
+        </ol>
+      </li>
+      <li>
+        <a href="#licensing">5. Licensing</a>
+        <ol>
+          <li><a href="#license-badges">5.1 Badge Artwork and Names</a></li>
+          <li><a href="#license-standard">5.2 This Standard Text</a></li>
+          <li><a href="#license-code">5.3 Site Code</a></li>
+        </ol>
+      </li>
+      <li><a href="#anti-goals">6. Anti-Goals</a></li>
+      <li><a href="#changelog">Changelog</a></li>
+    </ol>
+  </nav>
+
+  <!-- Section 1 -->
+  <section class="std-section" id="preamble">
+    <h2 class="std-section__heading">1. Preamble</h2>
+    <div class="prose">
+      <p>
+        This document defines two self-declaration marks for human-created work in the age
+        of generative AI: <strong>Made by Human</strong> and <strong>Shaped by Human</strong>.
+      </p>
+      <p>
+        These marks are self-declared by authors. They are not certified, verified, or endorsed
+        by any authority. A badge is a public promise by the author to their audience; this
+        standard defines exactly what that promise means.
+      </p>
+      <p>
+        The value of a self-declaration lies in the precision of its definition. A vague claim
+        ("mostly human") invites dishonesty with low social cost. A precise claim — one whose
+        terms are fixed in a versioned, public document — raises the cost of lying substantially.
+        That is the mechanism this standard relies on.
+      </p>
+      <p>
+        This standard takes no position on whether AI-generated work is good or bad. It exists
+        to make one thing possible: that an author who says "I made this" can point to a document
+        that specifies exactly what "made" means in this context, and that their audience can
+        hold them to it.
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="std-section" id="definitions">
+    <h2 class="std-section__heading">2. Definitions</h2>
+
+    <div class="std-subsection" id="made-by-human">
+      <h3 class="std-subsection__heading">2.1 Made by Human</h3>
+      <div class="prose">
+        <p class="normative-claim">
+          Normative claim: <em>No AI-generated or AI-transformed content appears in the artifact.</em>
+        </p>
+        <p>
+          The line is <strong>generative contribution</strong>, not "AI anywhere near the
+          process." The presence of AI tools in the creator's workflow does not disqualify a
+          work; the presence of AI-generated or AI-transformed content in the final artifact does.
+        </p>
+
+        <h4>Permitted uses</h4>
+        <ul>
+          <li>
+            AI for research, brainstorming, planning, or critique — provided no AI output is
+            embedded in the final artifact. AI is allowed in the process as long as it did not
+            directly influence the result without the output first passing through a human brain
+            and being formulated anew by the author.
+          </li>
+          <li>
+            Tools that analyze, flag, or mechanically correct without contributing content:
+            spell-checking and grammar-checking of the author's own words.
+          </li>
+          <li>
+            Capture-device internal processing (smartphone ISP pipelines, lens correction,
+            exposure metering) — these are instrument characteristics, not generative decisions.
+          </li>
+          <li>
+            Deterministic filters and effects the author applies and controls, where the
+            transformation is mathematically defined and produces no invented content.
+          </li>
+        </ul>
+
+        <h4>Not permitted</h4>
+        <ul>
+          <li>Any AI-generated text, image regions, audio segments, video frames, or code in the artifact.</li>
+          <li>AI rewriting or "enhancing" that substitutes generated content for the author's own.</li>
+          <li>Generative fill or AI inpainting in images.</li>
+          <li>AI upscaling that invents pixel detail.</li>
+          <li>AI paraphrasing of the final text.</li>
+          <li>AI translation of the final text.</li>
+          <li>Autocomplete suggestions adopted as-is without the author formulating the expression.</li>
+        </ul>
+
+        <Callout type="info" title="The test">
+          Did an AI system decide what any part of the content is? If yes, this mark does not apply.
+        </Callout>
+
+        <p>
+          <strong>Stability:</strong> The Made by Human definition is stable. The bright line
+          between "author decides" and "AI decides" is not expected to shift. Future versions of
+          this standard will not alter this section's normative text.
+        </p>
+      </div>
+    </div>
+
+    <div class="std-subsection" id="shaped-by-human">
+      <h3 class="std-subsection__heading">2.2 Shaped by Human</h3>
+      <div class="prose">
+        <p class="normative-claim">
+          Normative claim: <em>The artifact reflects the spirit, intent, and creative decisions
+          of its human author at a granular level — AI executed, the human directed. The work
+          may be 100% AI-rendered.</em>
+        </p>
+
+        <p>
+          <strong>Normative principle:</strong> AI was used as a tool under continuous human
+          creative control. The human made the creative decisions throughout — selecting,
+          rejecting, re-prompting, and refining until the output matched their own vision —
+          rather than delegating the creative act.
+        </p>
+
+        <p>
+          <strong>Disqualifying pattern:</strong> A prompt, however rich or personal, fired once
+          (or a small number of times) and published. Prompting alone is commissioning, not
+          creating. The granularity of human intervention — not its presence — is what this mark
+          tests.
+        </p>
+
+        <p>
+          <strong>Qualifying pattern (illustrative, non-normative):</strong> An artist generates
+          an image, then works it over region by region — selecting small areas, re-generating
+          each until it matches their vision, across effectively the whole canvas — until the
+          result is theirs in every part.
+        </p>
+
+        <p>
+          <strong>Stricter rule for written text:</strong> AI-drafted text may not be adopted
+          wholesale under this mark. The final wording must have passed through the author's own
+          hand. AI suggestions may inform the text, but the text as published must be the
+          author's formulation. Publishing AI-drafted paragraphs with surface edits does not
+          qualify.
+        </p>
+
+        <Callout type="tip" title="The test">
+          Did the human make creative decisions about every meaningful part of this work —
+          selecting, rejecting, and refining until the output matched their own vision at a
+          granular level? If yes, this mark may apply.
+        </Callout>
+
+        <p>
+          <strong>Living standard:</strong> The Shaped by Human definition is explicitly versioned
+          as evolving. As practice around AI tools matures and as the community develops shared
+          language, this definition will be refined through a public process (announced but not
+          yet built as of v1.0). Each refinement produces a new version. Claims made under v1.0
+          remain valid under v1.0 even after a new version is published.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="std-section" id="annexes">
+    <h2 class="std-section__heading">3. Per-Medium Annexes</h2>
+    <div class="prose">
+      <p>
+        These annexes interpret the normative definitions in §2 for specific media. They are
+        illustrative, not exhaustive. The normative definitions in §2 take precedence in all
+        cases. Annexes may not be read to restrict or extend the definitions in §2.
+      </p>
+    </div>
+
+    <div class="std-subsection" id="annex-text">
+      <h3 class="std-subsection__heading">3.1 Text</h3>
+      <div class="annex-grid">
+        <div class="annex-col">
+          <div class="annex-col__heading annex-col__heading--made">Made by Human</div>
+          <dl>
+            <dt>Allowed</dt>
+            <dd>
+              Grammar and spell-checking of the author's own words. Research conducted via AI
+              — including asking factual questions — without adopting AI-generated text in the
+              final work. Using AI to critique or suggest structural improvements that the
+              author then acts on in their own words.
+            </dd>
+            <dt>Not allowed</dt>
+            <dd>
+              AI-drafted paragraphs, sentences, or phrases, even if heavily edited afterwards.
+              AI translation of the final text. AI paraphrasing of any section. Using AI to
+              "improve" phrasing, where the improvement is generative.
+            </dd>
+          </dl>
+        </div>
+        <div class="annex-col">
+          <div class="annex-col__heading annex-col__heading--shaped">Shaped by Human</div>
+          <dl>
+            <dt>Qualifies</dt>
+            <dd>
+              AI-assisted writing where the final wording passes through the author's own hand
+              and voice — the author reads, rewrites, and takes ownership of every sentence
+              rather than publishing what the AI produced.
+            </dd>
+            <dt>Does not qualify</dt>
+            <dd>
+              Publishing AI-drafted text with surface edits (correcting typos, swapping a few
+              words). Accepting AI-generated paragraphs without substantively rewriting them.
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="std-subsection" id="annex-images">
+      <h3 class="std-subsection__heading">3.2 Images</h3>
+      <div class="annex-grid">
+        <div class="annex-col">
+          <div class="annex-col__heading annex-col__heading--made">Made by Human</div>
+          <dl>
+            <dt>Allowed</dt>
+            <dd>
+              Traditional photography, painting, drawing, and digital illustration. Capture-device
+              processing (ISP pipelines, lens correction). Deterministic filters applied by the
+              author. Color grading using tools that do not invent pixel content.
+            </dd>
+            <dt>Not allowed</dt>
+            <dd>
+              Generative fill or AI inpainting (even on a small region). AI upscaling that invents
+              pixel detail. AI image generation, including partial generation composited into an
+              otherwise human-made image.
+            </dd>
+          </dl>
+        </div>
+        <div class="annex-col">
+          <div class="annex-col__heading annex-col__heading--shaped">Shaped by Human</div>
+          <dl>
+            <dt>Qualifies</dt>
+            <dd>
+              Iterative AI generation with region-by-region human direction until the output
+              matches the creator's vision at a granular level. The human works over the image
+              area by area, accepting, rejecting, and re-generating until each part reflects
+              their intent.
+            </dd>
+            <dt>Does not qualify</dt>
+            <dd>
+              One-shot prompt and publish. Selecting among a few generated options without
+              granular intervention. Upscaling or enhancing a photograph with AI without
+              substantive iterative direction.
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="std-subsection" id="annex-audio">
+      <h3 class="std-subsection__heading">3.3 Music and Audio</h3>
+      <div class="annex-grid">
+        <div class="annex-col">
+          <div class="annex-col__heading annex-col__heading--made">Made by Human</div>
+          <dl>
+            <dt>Allowed</dt>
+            <dd>
+              Electronic composition and synthesis using tools the author controls directly.
+              Digital production of the author's own compositions. Editing, mixing, and mastering
+              of recordings the author created. Pitch correction within the bounds of a
+              performance the human gave.
+            </dd>
+            <dt>Not allowed</dt>
+            <dd>
+              AI-composed melodies, harmonies, or chord progressions embedded in the artifact.
+              AI-generated lyrics. AI voice generation or vocal transformation that substitutes
+              generated content for a human performance. AI stems accepted and used without
+              substantive reworking.
+            </dd>
+          </dl>
+        </div>
+        <div class="annex-col">
+          <div class="annex-col__heading annex-col__heading--shaped">Shaped by Human</div>
+          <dl>
+            <dt>Qualifies</dt>
+            <dd>
+              Directing AI-generated musical elements under continuous creative control — selecting
+              and rejecting generated passages, adjusting, recombining, and refining until each
+              section of the piece matches the creator's artistic intent.
+            </dd>
+            <dt>Does not qualify</dt>
+            <dd>
+              Accepting the first AI output or using preset styles without modification. Generating
+              a track from a prompt and making only minor post-production adjustments.
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="std-subsection" id="annex-video">
+      <h3 class="std-subsection__heading">3.4 Video</h3>
+      <div class="annex-grid">
+        <div class="annex-col">
+          <div class="annex-col__heading annex-col__heading--made">Made by Human</div>
+          <dl>
+            <dt>Allowed</dt>
+            <dd>
+              Shooting, editing, and color grading by the author. Motion graphics the author
+              creates. Traditional visual effects and compositing. Transitions and titles.
+              Deterministic filters applied by the author.
+            </dd>
+            <dt>Not allowed</dt>
+            <dd>
+              AI-generated scenes or shots. Deepfake insertions. AI-synthesized voiceover or
+              narration. AI background replacement using generative techniques. AI frame
+              interpolation that invents frames.
+            </dd>
+          </dl>
+        </div>
+        <div class="annex-col">
+          <div class="annex-col__heading annex-col__heading--shaped">Shaped by Human</div>
+          <dl>
+            <dt>Qualifies</dt>
+            <dd>
+              Scene-by-scene or shot-by-shot AI generation under granular human creative
+              direction — where the human makes and re-makes each segment until the whole
+              reflects their vision.
+            </dd>
+            <dt>Does not qualify</dt>
+            <dd>
+              Automated video generation from a description or script, where the human reviews
+              the output but did not direct its components granularly. Selecting among a few
+              generated cuts without substantive iterative rework.
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="std-subsection" id="annex-code">
+      <h3 class="std-subsection__heading">3.5 Code</h3>
+      <div class="annex-grid">
+        <div class="annex-col">
+          <div class="annex-col__heading annex-col__heading--made">Made by Human</div>
+          <dl>
+            <dt>Allowed</dt>
+            <dd>
+              Manual coding. IDE refactoring tools that are deterministic (rename, extract method)
+              and do not generate logic. Linters and formatters. Searching documentation or using
+              AI to explain concepts, where the author then writes the code themselves.
+            </dd>
+            <dt>Not allowed</dt>
+            <dd>
+              AI-written functions, classes, or files adopted into the codebase. Autocomplete
+              output accepted as-is without the author formulating the logic. Copilot or similar
+              suggestions accepted verbatim without the author independently understanding and
+              reformulating the code.
+            </dd>
+          </dl>
+        </div>
+        <div class="annex-col">
+          <div class="annex-col__heading annex-col__heading--shaped">Shaped by Human</div>
+          <dl>
+            <dt>Qualifies</dt>
+            <dd>
+              Working with AI suggestions as the decision-maker: understanding, directing,
+              modifying, and taking full creative and technical responsibility for every generated
+              function. The author can explain any generated code, knows why each decision was
+              made, and has shaped the architecture throughout.
+            </dd>
+            <dt>Does not qualify</dt>
+            <dd>
+              Accepting AI output without comprehension or modification. Generating entire modules
+              from prompts and integrating them without understanding their logic. Using AI to
+              write code the author cannot read or reason about.
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4 -->
+  <section class="std-section" id="machine-readable">
+    <h2 class="std-section__heading">4. Machine-Readable Claim Formats</h2>
+
+    <div class="std-subsection" id="format-meta">
+      <h3 class="std-subsection__heading">4.1 HTML Meta Tag</h3>
+      <div class="prose">
+        <p>
+          Place one of the following <code>&lt;meta&gt;</code> elements in the
+          <code>&lt;head&gt;</code> of your HTML document. The value of the
+          <code>content</code> attribute is the canonical URI for the claimed mark under
+          this version of the standard.
+        </p>
+        <div class="code-block">
+          <div class="code-block__label">Made by Human</div>
+          <pre><code>&lt;meta name="attribution" content="{SITE_ORIGIN}/standard/v1.0#made-by-human"&gt;</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block__label">Shaped by Human</div>
+          <pre><code>&lt;meta name="attribution" content="{SITE_ORIGIN}/standard/v1.0#shaped-by-human"&gt;</code></pre>
+        </div>
+        <p>
+          The URI path <code>#made-by-human</code> and <code>#shaped-by-human</code> are
+          stable identifiers under this version. Processors may treat these URIs as opaque
+          identifiers; resolution to this document section is provided for human readers.
+        </p>
+      </div>
+    </div>
+
+    <div class="std-subsection" id="format-jsonld">
+      <h3 class="std-subsection__heading">4.2 JSON-LD</h3>
+      <div class="prose">
+        <p>
+          JSON-LD claims embed the attribution as structured data using schema.org vocabulary.
+          Place the following <code>&lt;script&gt;</code> block in the
+          <code>&lt;head&gt;</code> of your document.
+        </p>
+        <div class="code-block">
+          <div class="code-block__label">Made by Human — JSON-LD</div>
+          <pre><code>{`<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "creator": {
+    "@type": "Person"
+  },
+  "license": "${SITE_ORIGIN}/standard/v1.0",
+  "additionalProperty": {
+    "@type": "PropertyValue",
+    "name": "attribution",
+    "value": "${SITE_ORIGIN}/standard/v1.0#made-by-human"
+  }
+}
+</script>`}</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block__label">Shaped by Human — JSON-LD</div>
+          <pre><code>{`<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "creator": {
+    "@type": "Person"
+  },
+  "license": "${SITE_ORIGIN}/standard/v1.0",
+  "additionalProperty": {
+    "@type": "PropertyValue",
+    "name": "attribution",
+    "value": "${SITE_ORIGIN}/standard/v1.0#shaped-by-human"
+  }
+}
+</script>`}</code></pre>
+        </div>
+        <p>
+          Implementors may extend this structure with additional schema.org properties
+          (author name, work URL, etc.) without affecting the attribution claim.
+        </p>
+      </div>
+    </div>
+
+    <div class="std-subsection" id="format-xmp">
+      <h3 class="std-subsection__heading">4.3 Image XMP</h3>
+      <div class="prose">
+        <p>
+          The badge tool (available at <a href="/tools">/tools</a>) embeds an XMP metadata
+          field in exported images. The field carries the claim URI and the standard version
+          under which the claim is made.
+        </p>
+        <p>
+          XMP field name: <code>MadeByHuman:Attribution</code><br />
+          Value: the same claim URI used in the HTML meta tag (§4.1).
+        </p>
+        <p>
+          This metadata is placed in a dedicated XMP namespace and is designed to coexist
+          with C2PA Content Credentials. The XMP field does not replace, override, or
+          interfere with C2PA provenance data. See §6 (Anti-Goals) and the
+          <a href="/faq#c2pa">FAQ</a> for the relationship between this standard and C2PA.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5 -->
+  <section class="std-section" id="licensing">
+    <h2 class="std-section__heading">5. Licensing</h2>
+
+    <div class="std-subsection" id="license-badges">
+      <h3 class="std-subsection__heading">5.1 Badge Artwork and Names</h3>
+      <div class="prose">
+        <p>
+          The Made by Human and Shaped by Human badge artwork and names are free for any use,
+          including commercial use, when the claim made by the badge is truthful per this
+          standard.
+        </p>
+        <p>
+          Any use of the badge artwork or names where the claim is false, misleading, or
+          inconsistent with the definitions in §2 is prohibited.
+        </p>
+        <p>
+          EU trademark registration for the badge names and artwork is a stated roadmap item
+          and has not been completed as of v1.0.
+        </p>
+      </div>
+    </div>
+
+    <div class="std-subsection" id="license-standard">
+      <h3 class="std-subsection__heading">5.2 This Standard Text</h3>
+      <div class="prose">
+        <p>
+          This document is published under <a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="noreferrer">CC BY-ND 4.0</a>.
+          You may reproduce and distribute verbatim copies of this document with attribution.
+          You may not distribute modified copies as this standard. If you create a derivative
+          work, you must make clear that it is not the Made by Human Attribution Standard.
+        </p>
+      </div>
+    </div>
+
+    <div class="std-subsection" id="license-code">
+      <h3 class="std-subsection__heading">5.3 Site Code</h3>
+      <div class="prose">
+        <p>
+          The source code of this website is published under the MIT License. See the
+          repository for the full license text.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6 -->
+  <section class="std-section" id="anti-goals">
+    <h2 class="std-section__heading">6. Anti-Goals</h2>
+    <div class="prose">
+      <p>
+        The following are explicitly <strong>not</strong> goals of this standard, and will
+        not be pursued in any version:
+      </p>
+      <ul>
+        <li>
+          <strong>Not a certification.</strong> Nothing in this standard is verified, reviewed,
+          or endorsed by any authority. The standard defines the promise; the author makes it.
+          The word "certification" does not apply to this standard or to badges applied under it.
+        </li>
+        <li>
+          <strong>Not a detection service.</strong> This standard does not include, endorse, or
+          depend on AI-detection tooling. Detection tools are not reliable; the standard is designed
+          to be independent of their existence or accuracy.
+        </li>
+        <li>
+          <strong>Not anti-AI.</strong> The Shaped by Human mark exists precisely because AI
+          tools can carry a human's creative intent. This standard is concerned with misattribution,
+          not with the technology itself.
+        </li>
+        <li>
+          <strong>No third badge.</strong> The absence of a badge is the third tier. A badge for
+          "mostly AI" or "AI-assisted" would dilute both marks and introduce the exact ambiguity
+          this standard is designed to eliminate. No third badge will ever be added.
+        </li>
+        <li>
+          <strong>No registry.</strong> There is no registry of badge users, no account system,
+          and no central record of claims. Each claim lives with the work.
+        </li>
+        <li>
+          <strong>No enforcement.</strong> This standard defines terms; it does not police usage.
+          The social cost of lying about a precisely defined claim is the mechanism, not legal or
+          technical enforcement.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Changelog -->
+  <section class="std-section" id="changelog">
+    <h2 class="std-section__heading">Changelog</h2>
+    <div class="changelog">
+      <div class="changelog__entry">
+        <div class="changelog__version">v1.0</div>
+        <div class="changelog__date">2026-06-20</div>
+        <div class="changelog__notes">Initial publication. Defines Made by Human (stable) and Shaped by Human (living standard). Includes per-medium annexes for text, images, music/audio, video, and code. Defines HTML meta tag, JSON-LD, and image XMP claim formats.</div>
+      </div>
+    </div>
+  </section>
+
+</StandardLayout>
+
+<style>
+  /* Document meta block */
+  .doc-meta-block {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    font-size: var(--text-sm);
+  }
+
+  .doc-meta-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .doc-meta-table th,
+  .doc-meta-table td {
+    padding: var(--space-3) var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+    text-align: left;
+    line-height: 1.5;
+  }
+
+  .doc-meta-table tr:last-child th,
+  .doc-meta-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .doc-meta-table th {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--color-ink-muted);
+    width: 12rem;
+    white-space: nowrap;
+    font-size: var(--text-xs);
+    letter-spacing: 0.03em;
+  }
+
+  .doc-meta-table td {
+    color: var(--color-ink);
+  }
+
+  .status-pill {
+    display: inline-block;
+    padding: 0.1em 0.5em;
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .status-pill--stable {
+    background: color-mix(in srgb, var(--color-coral) 12%, transparent);
+    color: var(--color-coral);
+  }
+
+  .status-pill--living {
+    background: color-mix(in srgb, var(--color-moss) 12%, transparent);
+    color: var(--color-moss);
+  }
+
+  /* Table of Contents */
+  .toc {
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-6) var(--space-8);
+  }
+
+  .toc__heading {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .toc__list {
+    margin: 0;
+    padding-left: var(--space-5);
+    font-size: var(--text-sm);
+    line-height: 2;
+    color: var(--color-ink-muted);
+  }
+
+  .toc__list ol {
+    padding-left: var(--space-5);
+    margin: 0;
+  }
+
+  .toc__list a {
+    color: var(--color-coral);
+    text-decoration: none;
+  }
+
+  .toc__list a:hover {
+    text-decoration: underline;
+  }
+
+  /* Sections */
+  .std-section {
+    scroll-margin-top: var(--space-8);
+  }
+
+  .std-section__heading {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--color-ink);
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-8);
+    letter-spacing: -0.01em;
+  }
+
+  .std-subsection {
+    margin-bottom: var(--space-10);
+    scroll-margin-top: var(--space-8);
+  }
+
+  .std-subsection__heading {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-5);
+  }
+
+  /* Prose */
+  .prose {
+    max-width: 68ch;
+    font-size: var(--text-base);
+    line-height: 1.75;
+    color: var(--color-ink);
+  }
+
+  .prose p {
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  .prose h4 {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: var(--space-6) 0 var(--space-2) 0;
+  }
+
+  .prose ul {
+    margin: 0 0 var(--space-4) 0;
+    padding-left: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .prose li {
+    color: var(--color-ink-muted);
+    line-height: 1.65;
+  }
+
+  .prose a {
+    color: var(--color-coral);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .normative-claim {
+    font-size: var(--text-lg);
+    font-style: italic;
+    color: var(--color-ink);
+    border-left: 3px solid var(--color-coral);
+    padding-left: var(--space-5);
+    margin-bottom: var(--space-6) !important;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background: var(--color-surface);
+    padding: 0.1em 0.4em;
+    border-radius: var(--radius-sm);
+    color: var(--color-coral);
+    word-break: break-all;
+  }
+
+  /* Annex grid */
+  .annex-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .annex-col {
+    padding: var(--space-6);
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .annex-col__heading {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-3);
+    border-bottom: 2px solid var(--color-border);
+  }
+
+  .annex-col__heading--made {
+    color: var(--color-coral);
+    border-color: var(--color-coral);
+  }
+
+  .annex-col__heading--shaped {
+    color: var(--color-moss);
+    border-color: var(--color-moss);
+  }
+
+  dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    margin-bottom: var(--space-1);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: 1.65;
+  }
+
+  /* Code blocks */
+  .code-block {
+    margin: var(--space-4) 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .code-block__label {
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-surface-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .code-block pre {
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-surface);
+    overflow-x: auto;
+  }
+
+  .code-block pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    word-break: normal;
+    white-space: pre;
+  }
+
+  /* Changelog */
+  .changelog {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .changelog__entry {
+    display: grid;
+    grid-template-columns: 5rem 8rem 1fr;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+    align-items: start;
+  }
+
+  .changelog__entry:last-child {
+    border-bottom: none;
+  }
+
+  .changelog__version {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--color-coral);
+  }
+
+  .changelog__date {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .changelog__notes {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 768px) {
+    .annex-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .changelog__entry {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    .doc-meta-table th {
+      width: auto;
+    }
+  }
+</style>

@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Privacy policy for the Made by Human website. No cookies, no accounts, no uploads, no tracking."
+>
+  <div class="legal-page">
+    <div class="legal-inner prose">
+
+      <h1>Privacy Policy</h1>
+      <p class="legal-meta">Made by Human — Last updated: June 2026</p>
+
+      <p>
+        This privacy policy describes how the Made by Human website handles data.
+        The short version: this site collects almost nothing and stores nothing about you.
+      </p>
+
+      <h2>1. No Cookies</h2>
+      <p>
+        This website sets no cookies — not functional, not analytical, not advertising.
+        Your browser will receive no <code>Set-Cookie</code> header from this domain.
+      </p>
+
+      <h2>2. No Accounts</h2>
+      <p>
+        There is no user registration, login, or any account system. You are always anonymous.
+      </p>
+
+      <h2>3. No Uploads</h2>
+      <p>
+        All tools on this site — the image badger, asset kit, and snippet generator — process
+        data entirely in your browser using standard web APIs (Canvas API, Blob, etc.).
+        Images and files you interact with are never transmitted to any server.
+        They exist only in your browser's memory for the duration of your session.
+      </p>
+
+      <h2>4. No Third-Party Embeds</h2>
+      <p>
+        This site contains no social media widgets, no embedded videos, no third-party
+        advertising scripts, and no external tracking pixels. Google Fonts are loaded
+        via the Google Fonts API; if you wish to avoid this, you may use a browser
+        extension that blocks external font requests.
+      </p>
+
+      <h2>5. Analytics</h2>
+      <p>
+        None. This site currently runs no analytics. In a future version,
+        privacy-respecting analytics (Plausible Analytics — cookieless, GDPR-compliant,
+        no cross-site tracking) may be added. If and when that happens, this policy
+        will be updated before deployment.
+      </p>
+
+      <h2>6. CloudFront Access Logs</h2>
+      <p>
+        This site is served via Amazon CloudFront (AWS content delivery network).
+        CloudFront access logs — which may include your IP address, the request path,
+        timestamp, and HTTP status code — may be retained for operational and security purposes.
+        These are standard web server logs. They are not linked to any individual identity,
+        not shared with third parties for marketing, and not used for behavioral profiling.
+      </p>
+
+      <h2>7. Your Rights / Contact</h2>
+      <p>
+        If you have a privacy-related question or wish to exercise rights under applicable
+        data protection law (e.g. GDPR Art. 15–21), please use the contact details
+        provided in the <a href="/legal/imprint">Imprint</a>.
+      </p>
+
+      <h2>8. Data Controller</h2>
+      <p>
+        The data controller for the purposes of applicable data protection law is:
+        <span class="placeholder">[NAME PLACEHOLDER]</span>,
+        <span class="placeholder">[ADDRESS PLACEHOLDER]</span>, Germany.
+        See the <a href="/legal/imprint">Imprint</a> for full contact details.
+      </p>
+
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding: var(--space-16) var(--space-6);
+  }
+
+  .legal-inner {
+    max-width: 68ch;
+    margin: 0 auto;
+  }
+
+  .legal-meta {
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+    font-style: italic;
+    margin-top: calc(-1 * var(--space-4));
+    margin-bottom: var(--space-8);
+  }
+
+  .placeholder {
+    color: var(--color-ochre);
+    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background: color-mix(in srgb, var(--color-ochre) 10%, transparent);
+    padding: 0.15em 0.4em;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--color-ochre);
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import { getBadgeSvg, type BadgeKey, type BadgeVariant } from '../../lib/badges';
+
+interface Props {
+  badge: BadgeKey;
+  variant?: BadgeVariant;
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { badge, variant = 'light', size = 'md', class: className } = Astro.props;
+const svg = getBadgeSvg(badge, variant);
+
+const dimensions = {
+  sm:  { width: 80,  height: 28 },
+  md:  { width: 160, height: 56 },
+  lg:  { width: 240, height: 84 },
+};
+
+const dim = dimensions[size];
+---
+<div
+  class:list={['badge-mark', `badge-mark--${size}`, className]}
+  style={`width:${dim.width}px;height:${dim.height}px`}
+  set:html={svg}
+/>
+
+<style>
+  .badge-mark {
+    display: inline-block;
+    line-height: 0;
+    flex-shrink: 0;
+  }
+
+  .badge-mark :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+</style>

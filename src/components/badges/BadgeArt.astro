@@ -1,0 +1,89 @@
+---
+import { getBadge, getBadgeSvg, type BadgeKey } from '../../lib/badges';
+
+interface Props {
+  badge: BadgeKey;
+  class?: string;
+}
+
+const { badge, class: className } = Astro.props;
+const info = getBadge(badge);
+const svgLight = getBadgeSvg(badge, 'light');
+const svgDark  = getBadgeSvg(badge, 'dark');
+
+const tierLabel = info.tier === 'gold' ? 'Gold Standard' : 'Honored Standard';
+const tierClass = info.tier === 'gold' ? 'tier--gold' : 'tier--honored';
+---
+<div class:list={['badge-art', className]}>
+  <div class="badge-art-inner">
+    <div class="badge-art-light" set:html={svgLight} />
+    <div class="badge-art-dark" set:html={svgDark} />
+    <div class="badge-art-info">
+      <p class="badge-art-name">{info.name}</p>
+      <span class:list={['tier-pill', tierClass]}>{tierLabel}</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .badge-art {
+    padding: var(--space-8);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+  }
+
+  .badge-art-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .badge-art-light :global(svg),
+  .badge-art-dark :global(svg) {
+    width: 240px;
+    height: 84px;
+    filter: drop-shadow(var(--shadow-md));
+    border-radius: 6px;
+  }
+
+  .badge-art-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .badge-art-name {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  .tier-pill {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+  }
+
+  .tier--gold {
+    background: color-mix(in srgb, var(--color-gold) 15%, transparent);
+    color: var(--color-ochre);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 40%, transparent);
+  }
+
+  .tier--honored {
+    background: color-mix(in srgb, var(--color-moss) 12%, transparent);
+    color: var(--color-moss);
+    border: 1px solid color-mix(in srgb, var(--color-moss) 30%, transparent);
+  }
+</style>

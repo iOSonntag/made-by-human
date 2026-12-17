@@ -1,0 +1,9 @@
+---
+import { type ClaimId, metaAttributionContent } from '../../lib/claims';
+
+interface Props {
+  claimId: ClaimId;
+}
+const { claimId } = Astro.props;
+---
+<meta name="attribution" content={metaAttributionContent(claimId)} />

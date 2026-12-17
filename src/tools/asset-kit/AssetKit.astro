@@ -1,0 +1,303 @@
+---
+// AssetKit — download official badge artwork in SVG and PNG.
+// Light, dark, and monochrome variants.
+// No server requests; assets are bundled or generated client-side.
+---
+
+<div class="asset-kit" id="asset-kit-tool">
+  <p class="ak-intro">
+    Official badge artwork. Download in SVG (vector, lossless) or PNG (rasterised at 4×)
+    for any medium. No account required.
+  </p>
+
+  <div class="ak-badge-tabs">
+    <button type="button" class="ak-tab active" data-badge="mbh">Made by Human</button>
+    <button type="button" class="ak-tab" data-badge="sbh">Shaped by Human</button>
+  </div>
+
+  <div class="ak-variants" id="ak-variants">
+    <!-- Rendered by JS -->
+  </div>
+
+  <p class="ak-note">
+    These badges are free for any truthful use under the
+    <a href="/legal/terms">usage license</a>. Apply them only if your work qualifies
+    under the self-declaration standard.
+  </p>
+</div>
+
+<style>
+  .asset-kit {
+    font-family: var(--font-body);
+  }
+
+  .ak-intro {
+    font-size: var(--text-base);
+    color: var(--color-ink-muted);
+    margin: 0 0 var(--space-6);
+    line-height: 1.65;
+  }
+
+  .ak-badge-tabs {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-8);
+    border-bottom: 2px solid var(--color-border);
+  }
+
+  .ak-tab {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 500;
+    padding: var(--space-3) var(--space-5);
+    border: none;
+    background: none;
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all var(--transition-fast);
+  }
+
+  .ak-tab.active {
+    color: var(--color-coral);
+    border-bottom-color: var(--color-coral);
+  }
+
+  .ak-tab:hover:not(.active) { color: var(--color-ink); }
+
+  .ak-variants {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+    margin-bottom: var(--space-8);
+  }
+
+  .ak-variant-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .ak-variant-preview {
+    padding: var(--space-8) var(--space-6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+  }
+
+  .ak-variant-preview--light { background: #FAF8F4; }
+  .ak-variant-preview--dark  { background: #1C1712; }
+  .ak-variant-preview--mono  { background: #F5F5F5; }
+
+  .ak-variant-preview :global(svg) {
+    width: 160px;
+    height: 56px;
+    display: block;
+  }
+
+  .ak-variant-info {
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-paper);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .ak-variant-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-3);
+  }
+
+  .ak-download-row {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .ak-dl-btn {
+    flex: 1;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-paper);
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: center;
+    letter-spacing: 0.06em;
+  }
+
+  .ak-dl-btn:hover {
+    background: var(--color-coral);
+    border-color: var(--color-coral);
+    color: white;
+  }
+
+  .ak-note {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: 1.65;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+    margin: 0;
+  }
+
+  .ak-note a {
+    color: var(--color-coral);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .ak-variants { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+(function () {
+  const BADGES = {
+    mbh: {
+      variants: {
+        light: {
+          name: 'Light',
+          bg: '#FAF8F4',
+          previewClass: 'ak-variant-preview--light',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56"><rect x="0.75" y="0.75" width="158.5" height="54.5" rx="5" fill="#FFFFFF" stroke="#1C1712" stroke-width="1.5"/><rect x="4.5" y="4.5" width="151" height="47" rx="3" fill="none" stroke="#C9A84C" stroke-width="0.75"/><text x="80" y="19" text-anchor="middle" font-family="Georgia,serif" font-size="8" letter-spacing="3.5" fill="#1C1712" opacity="0.75">MADE BY</text><line x1="18" y1="23.5" x2="142" y2="23.5" stroke="#1C1712" stroke-width="0.4" opacity="0.2"/><text x="80" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" letter-spacing="2" fill="#1C1712">HUMAN</text><line x1="18" y1="42.5" x2="142" y2="42.5" stroke="#1C1712" stroke-width="0.4" opacity="0.2"/><text x="80" y="51" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" letter-spacing="1.5" fill="#C9A84C">madebyhuman.world</text></svg>`,
+        },
+        dark: {
+          name: 'Dark',
+          bg: '#1C1712',
+          previewClass: 'ak-variant-preview--dark',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56"><rect x="0.75" y="0.75" width="158.5" height="54.5" rx="5" fill="#1C1712" stroke="#FAF8F4" stroke-width="1.5"/><rect x="4.5" y="4.5" width="151" height="47" rx="3" fill="none" stroke="#C9A84C" stroke-width="0.75"/><text x="80" y="19" text-anchor="middle" font-family="Georgia,serif" font-size="8" letter-spacing="3.5" fill="#FAF8F4" opacity="0.75">MADE BY</text><line x1="18" y1="23.5" x2="142" y2="23.5" stroke="#FAF8F4" stroke-width="0.4" opacity="0.2"/><text x="80" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" letter-spacing="2" fill="#FAF8F4">HUMAN</text><line x1="18" y1="42.5" x2="142" y2="42.5" stroke="#FAF8F4" stroke-width="0.4" opacity="0.2"/><text x="80" y="51" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" letter-spacing="1.5" fill="#C9A84C">madebyhuman.world</text></svg>`,
+        },
+        mono: {
+          name: 'Mono',
+          bg: '#F5F5F5',
+          previewClass: 'ak-variant-preview--mono',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56"><rect x="0.75" y="0.75" width="158.5" height="54.5" rx="5" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><rect x="4.5" y="4.5" width="151" height="47" rx="3" fill="none" stroke="#000000" stroke-width="0.75"/><text x="80" y="19" text-anchor="middle" font-family="Georgia,serif" font-size="8" letter-spacing="3.5" fill="#000000" opacity="0.75">MADE BY</text><line x1="18" y1="23.5" x2="142" y2="23.5" stroke="#000000" stroke-width="0.4" opacity="0.2"/><text x="80" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" letter-spacing="2" fill="#000000">HUMAN</text><line x1="18" y1="42.5" x2="142" y2="42.5" stroke="#000000" stroke-width="0.4" opacity="0.2"/><text x="80" y="51" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" letter-spacing="1.5" fill="#000000">madebyhuman.world</text></svg>`,
+        },
+      },
+    },
+    sbh: {
+      variants: {
+        light: {
+          name: 'Light',
+          bg: '#FAF8F4',
+          previewClass: 'ak-variant-preview--light',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56"><rect x="0.75" y="0.75" width="158.5" height="54.5" rx="5" fill="#FFFFFF" stroke="#1C1712" stroke-width="1.5"/><rect x="4.5" y="4.5" width="151" height="47" rx="3" fill="none" stroke="#4A6B41" stroke-width="0.75"/><text x="80" y="19" text-anchor="middle" font-family="Georgia,serif" font-size="8" letter-spacing="2.5" fill="#1C1712" opacity="0.75">SHAPED BY</text><line x1="18" y1="23.5" x2="142" y2="23.5" stroke="#1C1712" stroke-width="0.4" opacity="0.2"/><text x="80" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" letter-spacing="2" fill="#1C1712">HUMAN</text><line x1="18" y1="42.5" x2="142" y2="42.5" stroke="#1C1712" stroke-width="0.4" opacity="0.2"/><text x="80" y="51" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" letter-spacing="1.5" fill="#4A6B41">madebyhuman.world</text></svg>`,
+        },
+        dark: {
+          name: 'Dark',
+          bg: '#1C1712',
+          previewClass: 'ak-variant-preview--dark',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56"><rect x="0.75" y="0.75" width="158.5" height="54.5" rx="5" fill="#1C1712" stroke="#FAF8F4" stroke-width="1.5"/><rect x="4.5" y="4.5" width="151" height="47" rx="3" fill="none" stroke="#4A6B41" stroke-width="0.75"/><text x="80" y="19" text-anchor="middle" font-family="Georgia,serif" font-size="8" letter-spacing="2.5" fill="#FAF8F4" opacity="0.75">SHAPED BY</text><line x1="18" y1="23.5" x2="142" y2="23.5" stroke="#FAF8F4" stroke-width="0.4" opacity="0.2"/><text x="80" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" letter-spacing="2" fill="#FAF8F4">HUMAN</text><line x1="18" y1="42.5" x2="142" y2="42.5" stroke="#FAF8F4" stroke-width="0.4" opacity="0.2"/><text x="80" y="51" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" letter-spacing="1.5" fill="#4A6B41">madebyhuman.world</text></svg>`,
+        },
+        mono: {
+          name: 'Mono',
+          bg: '#F5F5F5',
+          previewClass: 'ak-variant-preview--mono',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56"><rect x="0.75" y="0.75" width="158.5" height="54.5" rx="5" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><rect x="4.5" y="4.5" width="151" height="47" rx="3" fill="none" stroke="#000000" stroke-width="0.75"/><text x="80" y="19" text-anchor="middle" font-family="Georgia,serif" font-size="8" letter-spacing="2.5" fill="#000000" opacity="0.75">SHAPED BY</text><line x1="18" y1="23.5" x2="142" y2="23.5" stroke="#000000" stroke-width="0.4" opacity="0.2"/><text x="80" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" letter-spacing="2" fill="#000000">HUMAN</text><line x1="18" y1="42.5" x2="142" y2="42.5" stroke="#000000" stroke-width="0.4" opacity="0.2"/><text x="80" y="51" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" letter-spacing="1.5" fill="#000000">madebyhuman.world</text></svg>`,
+        },
+      },
+    },
+  };
+
+  const PNG_SCALE = 4;
+  let currentBadge = 'mbh';
+
+  function renderVariants(badgeKey) {
+    const badge = BADGES[badgeKey];
+    const container = document.getElementById('ak-variants');
+    container.innerHTML = '';
+
+    Object.entries(badge.variants).forEach(([variantKey, variant]) => {
+      const card = document.createElement('div');
+      card.className = 'ak-variant-card';
+
+      const preview = document.createElement('div');
+      preview.className = `ak-variant-preview ${variant.previewClass}`;
+      preview.innerHTML = variant.svg;
+
+      const info = document.createElement('div');
+      info.className = 'ak-variant-info';
+
+      const name = document.createElement('p');
+      name.className = 'ak-variant-name';
+      name.textContent = variant.name;
+
+      const row = document.createElement('div');
+      row.className = 'ak-download-row';
+
+      const svgBtn = document.createElement('button');
+      svgBtn.type = 'button';
+      svgBtn.className = 'ak-dl-btn';
+      svgBtn.textContent = 'SVG';
+      svgBtn.addEventListener('click', () => downloadSvg(badgeKey, variantKey, variant.svg));
+
+      const pngBtn = document.createElement('button');
+      pngBtn.type = 'button';
+      pngBtn.className = 'ak-dl-btn';
+      pngBtn.textContent = 'PNG 4×';
+      pngBtn.addEventListener('click', () => downloadPng(badgeKey, variantKey, variant.svg));
+
+      row.appendChild(svgBtn);
+      row.appendChild(pngBtn);
+      info.appendChild(name);
+      info.appendChild(row);
+      card.appendChild(preview);
+      card.appendChild(info);
+      container.appendChild(card);
+    });
+  }
+
+  function downloadSvg(badgeKey, variantKey, svgStr) {
+    const blob = new Blob([svgStr], { type: 'image/svg+xml' });
+    triggerDownload(URL.createObjectURL(blob), `${badgeKey}-${variantKey}.svg`);
+  }
+
+  function downloadPng(badgeKey, variantKey, svgStr) {
+    const W = 160 * PNG_SCALE;
+    const H = 56  * PNG_SCALE;
+    const canvas = document.createElement('canvas');
+    canvas.width  = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const blob = new Blob([svgStr], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    const img = new Image(W, H);
+    img.onload = () => {
+      ctx.drawImage(img, 0, 0, W, H);
+      URL.revokeObjectURL(url);
+      canvas.toBlob((pngBlob) => {
+        triggerDownload(URL.createObjectURL(pngBlob), `${badgeKey}-${variantKey}@${PNG_SCALE}x.png`);
+      }, 'image/png');
+    };
+    img.src = url;
+  }
+
+  function triggerDownload(url, filename) {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  document.querySelectorAll('.ak-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.ak-tab').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentBadge = tab.dataset.badge;
+      renderVariants(currentBadge);
+    });
+  });
+
+  renderVariants(currentBadge);
+})();
+</script>

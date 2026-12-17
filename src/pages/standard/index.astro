@@ -1,0 +1,316 @@
+---
+import ManifestoLayout from '../../layouts/ManifestoLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+---
+
+<ManifestoLayout
+  title="The Standard"
+  description="The Made by Human Attribution Standard — a versioned, open standard for human-created work in the age of generative AI."
+>
+  <div class="standard-index">
+
+    <header class="standard-index__header">
+      <h1>The Made by Human Attribution Standard</h1>
+      <p class="standard-index__lead">
+        A versioned, open standard. Two self-declaration marks. Immutable version
+        permalinks. Free for any truthful use.
+      </p>
+    </header>
+
+    <section class="standard-index__intro">
+      <p>
+        This standard defines precisely what two badges mean when an author applies them
+        to their work. It is not a certification. Nothing is verified or endorsed by any
+        authority. A badge is a public promise by the author to their audience — this
+        standard defines exactly what that promise means.
+      </p>
+      <p>
+        The standard is published as a versioned document. Each version is permanent and
+        immutable. When an author applies a badge, the claim refers to the version of this
+        standard current at the time of application. If the standard is later revised, older
+        claims remain valid under the version they were made against.
+      </p>
+    </section>
+
+    <section class="standard-index__current">
+      <h2>Current Version</h2>
+      <div class="version-card">
+        <div class="version-card__left">
+          <span class="version-label">v1.0</span>
+          <div class="version-meta">
+            <span>Published 2026-06-20</span>
+            <span class="version-meta__sep" aria-hidden="true">·</span>
+            <span>Status: Stable</span>
+          </div>
+        </div>
+        <div class="version-card__right">
+          <p class="version-card__desc">
+            The normative document. Defines both marks, per-medium annexes, and
+            machine-readable claim formats.
+          </p>
+          <Button href="/standard/v1.0" variant="primary" size="md">
+            Read the Standard v1.0
+          </Button>
+        </div>
+      </div>
+    </section>
+
+    <section class="standard-index__versioning">
+      <h2>How Versioning Works</h2>
+      <p>
+        Each version of this standard is permanent. The URL
+        <code>/standard/v1.0</code> will always serve the v1.0 text, unchanged.
+        <code>/standard</code> always points to the current version.
+      </p>
+      <p>
+        When a new version is published, a changelog entry records what changed and why.
+        Authors who applied a badge under v1.0 do not need to re-apply; their claim is
+        valid against the version they applied under. The made-by-human mark is
+        <strong>stable</strong> — its definition will not change. The shaped-by-human
+        mark is a <strong>living standard</strong> — its definition may be refined as
+        practice evolves.
+      </p>
+    </section>
+
+    <section class="standard-index__badges">
+      <h2>The Two Marks</h2>
+      <div class="badge-cards">
+        <Card class="badge-card badge-card--made">
+          <div class="badge-card__label">Made by Human</div>
+          <p class="badge-card__claim">
+            No AI-generated or AI-transformed content appears in the artifact.
+          </p>
+          <p class="badge-card__status">Stable</p>
+          <Button href="/badges/made-by-human" variant="secondary" size="sm">
+            Badge page
+          </Button>
+        </Card>
+        <Card class="badge-card badge-card--shaped">
+          <div class="badge-card__label">Shaped by Human</div>
+          <p class="badge-card__claim">
+            The artifact reflects the spirit, intent, and creative decisions of its human
+            author at a granular level — AI executed, the human directed.
+          </p>
+          <p class="badge-card__status badge-card__status--living">Living standard</p>
+          <Button href="/badges/shaped-by-human" variant="secondary" size="sm">
+            Badge page
+          </Button>
+        </Card>
+      </div>
+    </section>
+
+    <section class="standard-index__nav">
+      <div class="nav-links">
+        <a href="/standard/v1.0" class="nav-link">
+          <span class="nav-link__label">Normative document</span>
+          <span class="nav-link__desc">Standard v1.0 — definitions, annexes, machine-readable formats</span>
+        </a>
+        <a href="/faq" class="nav-link">
+          <span class="nav-link__label">FAQ</span>
+          <span class="nav-link__desc">Edge cases, the unverifiability question, why only two marks</span>
+        </a>
+        <a href="/about" class="nav-link">
+          <span class="nav-link__label">About</span>
+          <span class="nav-link__desc">Mission, steward, prior art acknowledgement, roadmap</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</ManifestoLayout>
+
+<style>
+  .standard-index {
+    max-width: var(--local-max-width, 76ch);
+    margin: 0 auto;
+    padding: var(--space-16) var(--space-6) var(--space-24);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .standard-index__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .standard-index__lead {
+    font-size: var(--text-xl);
+    color: var(--color-ink-muted);
+    line-height: 1.65;
+    max-width: 58ch;
+    margin: 0;
+  }
+
+  .standard-index__intro p,
+  .standard-index__versioning p {
+    max-width: 68ch;
+  }
+
+  .standard-index__intro p + p,
+  .standard-index__versioning p + p {
+    margin-top: var(--space-4);
+  }
+
+  /* Current version card */
+  .version-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-8);
+    padding: var(--space-8);
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--color-coral);
+  }
+
+  .version-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-4xl);
+    font-weight: 700;
+    color: var(--color-coral);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .version-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    letter-spacing: 0.04em;
+    flex-wrap: wrap;
+  }
+
+  .version-meta__sep {
+    color: var(--color-border);
+  }
+
+  .version-card__desc {
+    color: var(--color-ink-muted);
+    margin: 0 0 var(--space-6) 0;
+    line-height: 1.65;
+    font-size: var(--text-base);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--color-surface);
+    padding: 0.1em 0.4em;
+    border-radius: var(--radius-sm);
+    color: var(--color-coral);
+  }
+
+  /* Badge cards */
+  .badge-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .badge-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .badge-card__label {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .badge-card--made .badge-card__label {
+    color: var(--color-coral);
+  }
+
+  .badge-card--shaped .badge-card__label {
+    color: var(--color-moss);
+  }
+
+  .badge-card__claim {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: 1.65;
+    flex: 1;
+    margin: 0;
+  }
+
+  .badge-card__status {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0;
+    padding: var(--space-1) var(--space-2);
+    background: var(--color-surface);
+    border-radius: var(--radius-sm);
+    display: inline-block;
+    width: fit-content;
+  }
+
+  .badge-card__status--living {
+    color: var(--color-moss);
+    background: color-mix(in srgb, var(--color-moss) 10%, transparent);
+  }
+
+  /* Nav links */
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-5) var(--space-6);
+    background: var(--color-paper);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-border);
+    transition: background var(--transition-fast);
+  }
+
+  .nav-link:last-child {
+    border-bottom: none;
+  }
+
+  .nav-link:hover {
+    background: var(--color-surface);
+  }
+
+  .nav-link__label {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-base);
+    color: var(--color-coral);
+  }
+
+  .nav-link__desc {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 640px) {
+    .badge-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .version-card {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

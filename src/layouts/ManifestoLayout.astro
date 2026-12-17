@@ -1,0 +1,63 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  noIndex?: boolean;
+}
+
+const { title, description, canonical, ogImage, noIndex } = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogImage={ogImage}
+  noIndex={noIndex}
+>
+  <div class="manifesto-register">
+    <slot />
+  </div>
+</BaseLayout>
+
+<style>
+  .manifesto-register {
+    /* Warm, expressive manifesto register */
+    --local-max-width: 76ch;
+  }
+
+  .manifesto-register :global(h1) {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-style: italic;
+  }
+
+  .manifesto-register :global(h2) {
+    font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    font-style: italic;
+    border-bottom: none;
+    margin-top: var(--space-16);
+  }
+
+  .manifesto-register :global(p) {
+    font-size: var(--text-lg);
+    line-height: 1.8;
+    color: var(--color-ink);
+  }
+
+  .manifesto-register :global(blockquote) {
+    font-size: var(--text-xl);
+    font-style: italic;
+    font-weight: 500;
+    border-left-width: 4px;
+    padding: var(--space-6) var(--space-8);
+  }
+</style>

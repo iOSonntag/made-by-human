@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Callout from '../../components/ui/Callout.astro';
+---
+
+<BaseLayout
+  title="Terms of Use"
+  description="Terms of use for the Made by Human attribution standard website, badge artwork, and standard text."
+>
+  <div class="legal-page">
+    <div class="legal-inner prose">
+
+      <h1>Terms of Use</h1>
+      <p class="legal-meta">Made by Human — Last updated: June 2026</p>
+
+      <h2>1. Self-Declaration Disclaimer</h2>
+      <p>
+        The Made by Human and Shaped by Human marks are <strong>self-declaration marks</strong>.
+        They are not certifications, endorsements, or verifications by this initiative, its founder,
+        or any authority. A badge is a claim made by the author to their audience. The Made by Human
+        initiative provides the standard definition of what that claim means; it does not verify,
+        monitor, or guarantee any individual claim.
+      </p>
+      <p>
+        We accept no liability for third parties' badge claims. The social and legal consequences
+        of a false claim are the sole responsibility of the person who makes it.
+      </p>
+
+      <h2>2. No Warranty</h2>
+      <p>
+        This website and standard are provided <em>"as is"</em>, without warranty of any kind,
+        express or implied. We make no representations about the accuracy, completeness, or fitness
+        for purpose of the standard, and we disclaim all liability arising from reliance on it.
+      </p>
+
+      <h2>3. Badge Artwork and Names — Usage License</h2>
+      <p>
+        The Made by Human and Shaped by Human badge artwork and names are licensed for any use,
+        including commercial use, <strong>free of charge</strong>, subject to one condition:
+      </p>
+      <Callout type="tip" title="The single condition">
+        The claim must be truthful per this standard at the version current at the time of use.
+      </Callout>
+      <p>
+        Any use of the badge artwork or names for a false or misleading claim, or for purposes
+        unrelated to the attribution standard, is prohibited.
+      </p>
+      <p>
+        You may not alter the badge artwork in ways that obscure its meaning or origin.
+        Resizing, recolouring within the permitted variants, and embedding in larger compositions
+        are permitted.
+      </p>
+
+      <h2>4. Standard Text License</h2>
+      <p>
+        The normative text of the Made by Human Attribution Standard is licensed under
+        <strong>Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)</strong>.
+        You may share verbatim copies with attribution. You may not distribute modified versions
+        posing as this standard. To propose changes to the standard, open an issue or pull request
+        in the public repository.
+      </p>
+
+      <h2>5. Site Code License</h2>
+      <p>
+        The source code of this website is released under the <strong>MIT License</strong>.
+        See the repository for the full license text. The MIT License does not extend to the
+        badge artwork or the normative standard text, which are governed by the licenses above.
+      </p>
+
+      <h2>6. Governing Law</h2>
+      <p>
+        This website is operated from Germany. To the extent applicable, German law governs
+        these terms and any disputes arising from the use of this website or standard.
+      </p>
+
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding: var(--space-16) var(--space-6);
+  }
+
+  .legal-inner {
+    max-width: 68ch;
+    margin: 0 auto;
+  }
+
+  .legal-meta {
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+    font-style: italic;
+    margin-top: calc(-1 * var(--space-4));
+    margin-bottom: var(--space-8);
+  }
+</style>

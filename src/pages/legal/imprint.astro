@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Callout from '../../components/ui/Callout.astro';
+---
+
+<BaseLayout
+  title="Imprint"
+  description="Legal imprint (Impressum) for the Made by Human website, as required by German law (§5 DDG)."
+  noIndex={true}
+>
+  <div class="legal-page">
+    <div class="legal-inner prose">
+
+      <h1>Imprint (Impressum)</h1>
+      <p class="legal-note">Required by German law (§5 DDG)</p>
+
+      <Callout type="warning" title="FILL BEFORE LAUNCH">
+        Replace all <code>[PLACEHOLDER]</code> entries below with real contact information before publishing
+        this site publicly. German law requires accurate imprint details. Failure to provide a correct
+        imprint is a legal violation and may result in warnings (<em>Abmahnungen</em>).
+      </Callout>
+
+      <h2>Angaben gemäß §5 DDG</h2>
+
+      <dl class="imprint-fields">
+        <div class="field-row">
+          <dt>Name</dt>
+          <dd class="placeholder">[FULL NAME — PLACEHOLDER]</dd>
+        </div>
+        <div class="field-row">
+          <dt>Anschrift</dt>
+          <dd class="placeholder">
+            [STREET ADDRESS — PLACEHOLDER]<br />
+            [POSTAL CODE] [CITY]<br />
+            Germany
+          </dd>
+        </div>
+        <div class="field-row">
+          <dt>E-Mail</dt>
+          <dd class="placeholder">[EMAIL ADDRESS — PLACEHOLDER]</dd>
+        </div>
+      </dl>
+
+      <h2>Verantwortlich für den Inhalt nach §18 Abs. 2 MStV</h2>
+      <p class="placeholder">[FULL NAME — PLACEHOLDER], [STREET ADDRESS — PLACEHOLDER], [POSTAL CODE] [CITY], Germany</p>
+
+      <h2>Website identity</h2>
+      <p>The Made by Human initiative — an open attribution standard for human-created work.</p>
+
+      <h2>Nature of this website</h2>
+      <p>
+        This website does not offer any service, does not process personal data, and has no commercial
+        purpose beyond providing free standards documentation. All tools on this site operate entirely
+        in the visitor's browser; no user data is transmitted to or stored on any server operated by
+        this initiative.
+      </p>
+
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding: var(--space-16) var(--space-6);
+  }
+
+  .legal-inner {
+    max-width: 68ch;
+    margin: 0 auto;
+  }
+
+  .legal-note {
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+    margin-top: calc(-1 * var(--space-4));
+    margin-bottom: var(--space-8);
+    font-style: italic;
+  }
+
+  .imprint-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    margin: var(--space-6) 0 var(--space-8);
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: var(--space-4);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .field-row:last-child {
+    border-bottom: none;
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-top: 2px;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--color-ink);
+    line-height: 1.65;
+  }
+
+  .placeholder {
+    color: var(--color-ochre);
+    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    background: color-mix(in srgb, var(--color-ochre) 10%, transparent);
+    padding: 0.15em 0.4em;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--color-ochre);
+  }
+
+  p.placeholder {
+    display: inline-block;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 540px) {
+    .field-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>

@@ -1,0 +1,7 @@
+allowBuilds:
+  aws-sdk: true
+  esbuild: true
+  sharp: true
+
+# Refuse to install package versions published less than 24 h ago (supply-chain cooldown)
+minimumReleaseAge: 1440

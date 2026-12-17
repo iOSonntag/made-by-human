@@ -1,0 +1,33 @@
+---
+interface Props {
+  class?: string;
+  padding?: 'none' | 'sm' | 'md' | 'lg';
+  elevated?: boolean;
+}
+const { class: className, padding = 'md', elevated = false } = Astro.props;
+---
+<div class:list={['card', `card--p-${padding}`, { 'card--elevated': elevated }, className]}>
+  <slot />
+</div>
+
+<style>
+  .card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: box-shadow var(--transition-base);
+  }
+
+  .card--elevated {
+    box-shadow: var(--shadow-md);
+  }
+
+  .card--elevated:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .card--p-none { padding: 0; }
+  .card--p-sm  { padding: var(--space-4); }
+  .card--p-md  { padding: var(--space-6); }
+  .card--p-lg  { padding: var(--space-8) var(--space-10); }
+</style>

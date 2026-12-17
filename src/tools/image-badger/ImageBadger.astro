@@ -1,0 +1,861 @@
+---
+// ImageBadger — adds a Made by Human or Shaped by Human badge to any image.
+// Processed entirely in the browser using the Canvas API.
+// No data is uploaded or transmitted anywhere.
+---
+
+<div class="image-badger" id="image-badger-tool">
+
+  <!-- ── Step 1: Upload zone ─────────────────────────────────── -->
+  <div class="ib-upload-zone" id="ib-drop-zone" role="region" aria-label="Image upload area">
+    <input type="file" id="ib-file-input" accept="image/*" class="ib-file-hidden" aria-label="Upload image" />
+    <div class="ib-drop-content">
+      <svg class="ib-upload-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+      </svg>
+      <p class="ib-drop-label">
+        Drop an image here, or
+        <button class="ib-choose-btn" id="ib-choose-btn" type="button">choose a file</button>
+      </p>
+      <p class="ib-drop-hint">PNG · JPEG · WebP · GIF — any image format</p>
+      <p class="ib-privacy-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your image is processed entirely in your browser and never uploaded anywhere.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── Steps 2–4: Controls + Preview (hidden until image loaded) ── -->
+  <div class="ib-workspace" id="ib-workspace" hidden>
+
+    <!-- Controls panel -->
+    <aside class="ib-controls" aria-label="Badge options">
+      <h3 class="ib-controls-heading">Badge options</h3>
+
+      <!-- Step 2a: Badge type -->
+      <fieldset class="ib-fieldset">
+        <legend class="ib-legend">Badge</legend>
+        <div class="ib-radio-group">
+          <label class="ib-radio-label">
+            <input type="radio" name="ib-badge" value="mbh" checked class="ib-radio" />
+            <span>Made by Human</span>
+          </label>
+          <label class="ib-radio-label">
+            <input type="radio" name="ib-badge" value="sbh" class="ib-radio" />
+            <span>Shaped by Human</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Step 2b: Style variant -->
+      <fieldset class="ib-fieldset">
+        <legend class="ib-legend">Style</legend>
+        <div class="ib-btn-group">
+          <button type="button" class="ib-toggle active" data-variant="light">Light</button>
+          <button type="button" class="ib-toggle" data-variant="dark">Dark</button>
+          <button type="button" class="ib-toggle" data-variant="mono">Mono</button>
+        </div>
+      </fieldset>
+
+      <!-- Step 2c: Corner placement -->
+      <fieldset class="ib-fieldset">
+        <legend class="ib-legend">Corner</legend>
+        <div class="ib-corner-grid">
+          <button type="button" class="ib-corner-btn" data-corner="tl" aria-label="Top left">↖</button>
+          <button type="button" class="ib-corner-btn" data-corner="tr" aria-label="Top right">↗</button>
+          <button type="button" class="ib-corner-btn" data-corner="bl" aria-label="Bottom left">↙</button>
+          <button type="button" class="ib-corner-btn active" data-corner="br" aria-label="Bottom right">↘</button>
+        </div>
+      </fieldset>
+
+      <!-- Step 2d: Size -->
+      <div class="ib-fieldset">
+        <label class="ib-legend" for="ib-size">
+          Badge size — <span id="ib-size-val">15</span>% of image width
+        </label>
+        <input type="range" id="ib-size" min="5" max="25" value="15" class="ib-range" />
+      </div>
+
+      <!-- Step 2e: Margin -->
+      <div class="ib-fieldset">
+        <label class="ib-legend" for="ib-margin">
+          Margin — <span id="ib-margin-val">2</span>% of image
+        </label>
+        <input type="range" id="ib-margin" min="1" max="5" value="2" class="ib-range" />
+      </div>
+
+      <div class="ib-divider"></div>
+
+      <!-- Step 4a: Export format -->
+      <fieldset class="ib-fieldset">
+        <legend class="ib-legend">Export format</legend>
+        <div class="ib-btn-group">
+          <button type="button" class="ib-toggle active" data-format="png">PNG</button>
+          <button type="button" class="ib-toggle" data-format="jpeg">JPEG</button>
+          <button type="button" class="ib-toggle" data-format="webp">WebP</button>
+        </div>
+        <p class="ib-format-note" id="ib-format-note">Lossless. Best for graphics with transparency.</p>
+      </fieldset>
+
+      <!-- Step 4b: Download -->
+      <button type="button" id="ib-download-btn" class="ib-download-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download image
+      </button>
+
+      <button type="button" id="ib-reset-btn" class="ib-reset-btn">
+        ← Choose a different image
+      </button>
+
+      <p class="ib-privacy-note">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your image never leaves your device.
+      </p>
+    </aside>
+
+    <!-- Step 3: Preview canvas -->
+    <div class="ib-preview-wrap" id="ib-preview-wrap">
+      <div class="ib-canvas-shell">
+        <canvas id="ib-canvas" class="ib-canvas" aria-label="Preview of image with badge composited"></canvas>
+      </div>
+      <div class="ib-render-status" id="ib-render-status" hidden>
+        <span class="ib-spinner" aria-hidden="true"></span>
+        Rendering…
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  /* ── Base ──────────────────────────────────────────────────── */
+  .image-badger {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+  }
+
+  /* ── Upload zone ───────────────────────────────────────────── */
+  .ib-upload-zone {
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-16) var(--space-8);
+    text-align: center;
+    background: var(--color-surface);
+    cursor: pointer;
+    transition:
+      border-color var(--transition-fast),
+      background var(--transition-fast);
+    position: relative;
+  }
+
+  .ib-upload-zone:hover,
+  .ib-upload-zone.drag-over {
+    border-color: var(--color-coral);
+    background: var(--color-coral-light);
+  }
+
+  .ib-file-hidden {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+  }
+
+  .ib-drop-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .ib-upload-icon {
+    color: var(--color-ink-muted);
+    opacity: 0.5;
+  }
+
+  .ib-drop-label {
+    font-size: var(--text-base);
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  .ib-choose-btn {
+    background: none;
+    border: none;
+    color: var(--color-coral);
+    font-size: inherit;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    padding: 0;
+    transition: color var(--transition-fast);
+  }
+
+  .ib-choose-btn:hover { color: var(--color-clay); }
+
+  .ib-drop-hint {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    margin: 0;
+    opacity: 0.7;
+  }
+
+  .ib-privacy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    padding: var(--space-1) var(--space-3);
+    margin: var(--space-2) 0 0;
+    opacity: 0.8;
+  }
+
+  /* ── Workspace layout ──────────────────────────────────────── */
+  .ib-workspace {
+    display: grid;
+    grid-template-columns: 272px 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  /* ── Controls panel ────────────────────────────────────────── */
+  .ib-controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    position: sticky;
+    top: var(--space-6);
+  }
+
+  .ib-controls-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    margin: 0;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .ib-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .ib-legend {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-2);
+    display: block;
+  }
+
+  /* Radio group */
+  .ib-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .ib-radio-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    transition: all var(--transition-fast);
+  }
+
+  .ib-radio-label:has(input:checked) {
+    background: var(--color-paper);
+    border-color: var(--color-border);
+    color: var(--color-ink);
+  }
+
+  .ib-radio {
+    accent-color: var(--color-coral);
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  /* Toggle button groups */
+  .ib-btn-group {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .ib-toggle {
+    flex: 1;
+    font-size: var(--text-xs);
+    font-family: var(--font-body);
+    font-weight: 500;
+    padding: var(--space-2) var(--space-1);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-paper);
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .ib-toggle.active {
+    background: var(--color-coral);
+    border-color: var(--color-coral);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .ib-toggle:hover:not(.active) {
+    background: var(--color-surface-2);
+    color: var(--color-ink);
+  }
+
+  /* Corner grid */
+  .ib-corner-grid {
+    display: grid;
+    grid-template-columns: 38px 38px;
+    grid-template-rows: 38px 38px;
+    gap: var(--space-1);
+    width: fit-content;
+  }
+
+  .ib-corner-btn {
+    font-size: var(--text-lg);
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-paper);
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ib-corner-btn.active {
+    background: var(--color-coral);
+    border-color: var(--color-coral);
+    color: #fff;
+  }
+
+  .ib-corner-btn:hover:not(.active) {
+    background: var(--color-surface-2);
+    color: var(--color-ink);
+  }
+
+  /* Range sliders */
+  .ib-range {
+    width: 100%;
+    accent-color: var(--color-coral);
+    margin-top: var(--space-1);
+    cursor: pointer;
+  }
+
+  /* Format note */
+  .ib-format-note {
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    margin: var(--space-2) 0 0;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* Divider */
+  .ib-divider {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 0;
+  }
+
+  /* Download button */
+  .ib-download-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-coral);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+    letter-spacing: 0.01em;
+  }
+
+  .ib-download-btn:hover {
+    background: var(--color-clay);
+    transform: translateY(-1px);
+  }
+
+  .ib-download-btn:active { transform: translateY(0); }
+
+  /* Reset button */
+  .ib-reset-btn {
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-ink-muted);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-4);
+    cursor: pointer;
+    width: 100%;
+    transition: all var(--transition-fast);
+    text-align: center;
+  }
+
+  .ib-reset-btn:hover {
+    color: var(--color-ink);
+    border-color: var(--color-ink-muted);
+    background: var(--color-surface-2);
+  }
+
+  /* Privacy note */
+  .ib-privacy-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    text-align: center;
+    margin: 0;
+    font-style: italic;
+    opacity: 0.75;
+  }
+
+  /* ── Preview area ──────────────────────────────────────────── */
+  .ib-preview-wrap {
+    position: relative;
+    background: repeating-conic-gradient(
+        rgba(28, 23, 18, 0.06) 0% 25%,
+        transparent 0% 50%
+      )
+      0 0 / 18px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .ib-canvas-shell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: var(--space-4);
+  }
+
+  .ib-canvas {
+    max-width: 100%;
+    max-height: 65vh;
+    display: block;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .ib-render-status {
+    position: absolute;
+    bottom: var(--space-3);
+    right: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .ib-spinner {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--color-border);
+    border-top-color: var(--color-coral);
+    border-radius: 50%;
+    animation: ib-spin 0.6s linear infinite;
+  }
+
+  @keyframes ib-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ── Responsive ────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .ib-workspace {
+      grid-template-columns: 1fr;
+    }
+
+    .ib-preview-wrap {
+      order: -1;
+      min-height: 200px;
+    }
+
+    .ib-controls {
+      position: static;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  // ─── Badge SVG definitions ──────────────────────────────────────────────────
+  // All four variants are defined inline so this component is self-contained.
+  const BADGES = {
+    mbh: {
+      light: `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56" role="img" aria-label="Made by Human self-declaration mark"><rect x="0.75" y="0.75" width="158.5" height="54.5" rx="5" fill="#FFFFFF" stroke="#1C1712" stroke-width="1.5"/><rect x="4.5" y="4.5" width="151" height="47" rx="3" fill="none" stroke="#C9A84C" stroke-width="0.75"/><text x="80" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="8" letter-spacing="3.5" fill="#1C1712" opacity="0.75">MADE BY</text><line x1="18" y1="23.5" x2="142" y2="23.5" stroke="#1C1712" stroke-width="0.4" opacity="0.2"/><text x="80" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" letter-spacing="2" fill="#1C1712">HUMAN</text><line x1="18" y1="42.5" x2="142" y2="42.5" stroke="#1C1712" stroke-width="0.4" opacity="0.2"/><text x="80" y="51" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" letter-spacing="1.5" fill="#C9A84C">madebyhuman.world</text></svg>`,
+      dark:  `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56" role="img" aria-label="Made by Human self-declaration mark"><rect x="0.75" y="0.75" width="158.5" height="54.5" rx="5" fill="#1C1712" stroke="#FAF8F4" stroke-width="1.5"/><rect x="4.5" y="4.5" width="151" height="47" rx="3" fill="none" stroke="#C9A84C" stroke-width="0.75"/><text x="80" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="8" letter-spacing="3.5" fill="#FAF8F4" opacity="0.75">MADE BY</text><line x1="18" y1="23.5" x2="142" y2="23.5" stroke="#FAF8F4" stroke-width="0.4" opacity="0.2"/><text x="80" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" letter-spacing="2" fill="#FAF8F4">HUMAN</text><line x1="18" y1="42.5" x2="142" y2="42.5" stroke="#FAF8F4" stroke-width="0.4" opacity="0.2"/><text x="80" y="51" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" letter-spacing="1.5" fill="#C9A84C">madebyhuman.world</text></svg>`,
+      mono:  `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56" role="img" aria-label="Made by Human self-declaration mark"><rect x="0.75" y="0.75" width="158.5" height="54.5" rx="5" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><rect x="4.5" y="4.5" width="151" height="47" rx="3" fill="none" stroke="#000000" stroke-width="0.75"/><text x="80" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="8" letter-spacing="3.5" fill="#000000" opacity="0.75">MADE BY</text><line x1="18" y1="23.5" x2="142" y2="23.5" stroke="#000000" stroke-width="0.4" opacity="0.2"/><text x="80" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" letter-spacing="2" fill="#000000">HUMAN</text><line x1="18" y1="42.5" x2="142" y2="42.5" stroke="#000000" stroke-width="0.4" opacity="0.2"/><text x="80" y="51" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" letter-spacing="1.5" fill="#000000">madebyhuman.world</text></svg>`,
+    },
+    sbh: {
+      light: `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56" role="img" aria-label="Shaped by Human self-declaration mark"><rect x="0.75" y="0.75" width="158.5" height="54.5" rx="5" fill="#FFFFFF" stroke="#1C1712" stroke-width="1.5"/><rect x="4.5" y="4.5" width="151" height="47" rx="3" fill="none" stroke="#4A6B41" stroke-width="0.75"/><text x="80" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="8" letter-spacing="2.5" fill="#1C1712" opacity="0.75">SHAPED BY</text><line x1="18" y1="23.5" x2="142" y2="23.5" stroke="#1C1712" stroke-width="0.4" opacity="0.2"/><text x="80" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" letter-spacing="2" fill="#1C1712">HUMAN</text><line x1="18" y1="42.5" x2="142" y2="42.5" stroke="#1C1712" stroke-width="0.4" opacity="0.2"/><text x="80" y="51" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" letter-spacing="1.5" fill="#4A6B41">madebyhuman.world</text></svg>`,
+      dark:  `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56" role="img" aria-label="Shaped by Human self-declaration mark"><rect x="0.75" y="0.75" width="158.5" height="54.5" rx="5" fill="#1C1712" stroke="#FAF8F4" stroke-width="1.5"/><rect x="4.5" y="4.5" width="151" height="47" rx="3" fill="none" stroke="#4A6B41" stroke-width="0.75"/><text x="80" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="8" letter-spacing="2.5" fill="#FAF8F4" opacity="0.75">SHAPED BY</text><line x1="18" y1="23.5" x2="142" y2="23.5" stroke="#FAF8F4" stroke-width="0.4" opacity="0.2"/><text x="80" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" letter-spacing="2" fill="#FAF8F4">HUMAN</text><line x1="18" y1="42.5" x2="142" y2="42.5" stroke="#FAF8F4" stroke-width="0.4" opacity="0.2"/><text x="80" y="51" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" letter-spacing="1.5" fill="#4A6B41">madebyhuman.world</text></svg>`,
+      mono:  `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56" role="img" aria-label="Shaped by Human self-declaration mark"><rect x="0.75" y="0.75" width="158.5" height="54.5" rx="5" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><rect x="4.5" y="4.5" width="151" height="47" rx="3" fill="none" stroke="#000000" stroke-width="0.75"/><text x="80" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="8" letter-spacing="2.5" fill="#000000" opacity="0.75">SHAPED BY</text><line x1="18" y1="23.5" x2="142" y2="23.5" stroke="#000000" stroke-width="0.4" opacity="0.2"/><text x="80" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" letter-spacing="2" fill="#000000">HUMAN</text><line x1="18" y1="42.5" x2="142" y2="42.5" stroke="#000000" stroke-width="0.4" opacity="0.2"/><text x="80" y="51" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" letter-spacing="1.5" fill="#000000">madebyhuman.world</text></svg>`,
+    },
+  };
+
+  // ─── Claim metadata ─────────────────────────────────────────────────────────
+  const CLAIMS = {
+    mbh: { id: 'made-by-human',    url: 'https://madebyhuman.world/standard/v1.0#made-by-human' },
+    sbh: { id: 'shaped-by-human',  url: 'https://madebyhuman.world/standard/v1.0#shaped-by-human' },
+  };
+
+  // ─── XMP metadata builder (self-contained, mirrors lib/metadata.ts) ─────────
+  function buildXmp(badgeKey) {
+    const claim = CLAIMS[badgeKey];
+    return (
+      '<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>' +
+      '<x:xmpmeta xmlns:x="adobe:ns:meta/">' +
+        '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">' +
+          '<rdf:Description rdf:about=""' +
+            ' xmlns:dc="http://purl.org/dc/elements/1.1/"' +
+            ' xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/"' +
+            ' xmlns:mbh="https://madebyhuman.world/ns/1.0/">' +
+            '<mbh:claim>' + claim.id + '</mbh:claim>' +
+            '<mbh:standardVersion>v1.0</mbh:standardVersion>' +
+            '<mbh:standardUrl>' + claim.url + '</mbh:standardUrl>' +
+            '<xmpRights:UsageTerms>' +
+              '<rdf:Alt>' +
+                '<rdf:li xml:lang="x-default">Self-declaration under the Made by Human attribution standard. See ' + claim.url + '</rdf:li>' +
+              '</rdf:Alt>' +
+            '</xmpRights:UsageTerms>' +
+          '</rdf:Description>' +
+        '</rdf:RDF>' +
+      '</x:xmpmeta>' +
+      '<?xpacket end="w"?>'
+    );
+  }
+
+  // ─── JPEG XMP embedding (self-contained, mirrors lib/metadata.ts) ───────────
+  function embedXmpInJpeg(jpegBytes, xmpStr) {
+    const enc = new TextEncoder();
+    const xmpData = enc.encode(xmpStr);
+    const prefix  = enc.encode('http://ns.adobe.com/xap/1.0/\x00');
+    const markerData = new Uint8Array(prefix.length + xmpData.length);
+    markerData.set(prefix, 0);
+    markerData.set(xmpData, prefix.length);
+    const markerLength = markerData.length + 2; // +2 for the length field itself
+    if (markerLength > 65533) {
+      console.warn('[ImageBadger] XMP data too large for single APP1 marker; skipping embed');
+      return jpegBytes;
+    }
+    if (jpegBytes[0] !== 0xFF || jpegBytes[1] !== 0xD8) {
+      console.warn('[ImageBadger] Not a valid JPEG; skipping XMP embed');
+      return jpegBytes;
+    }
+    const app1 = new Uint8Array([
+      0xFF, 0xE1,
+      (markerLength >> 8) & 0xFF,
+      markerLength & 0xFF,
+      ...markerData,
+    ]);
+    const result = new Uint8Array(jpegBytes.length + app1.length);
+    result.set(jpegBytes.slice(0, 2), 0);
+    result.set(app1, 2);
+    result.set(jpegBytes.slice(2), 2 + app1.length);
+    return result;
+  }
+
+  // ─── State ──────────────────────────────────────────────────────────────────
+  /** @type {HTMLImageElement|null} */
+  let srcImage = null;
+  let renderPending = false;
+
+  const state = {
+    badge:   'mbh',
+    variant: 'light',
+    corner:  'br',
+    size:    15,   // % of image width
+    margin:  2,    // % of image
+    format:  'png',
+  };
+
+  // ─── DOM refs ────────────────────────────────────────────────────────────────
+  const dropZone      = document.getElementById('ib-drop-zone');
+  const fileInput     = document.getElementById('ib-file-input');
+  const chooseBtn     = document.getElementById('ib-choose-btn');
+  const workspace     = document.getElementById('ib-workspace');
+  const canvas        = /** @type {HTMLCanvasElement} */ (document.getElementById('ib-canvas'));
+  const ctx           = canvas.getContext('2d');
+  const sizeSlider    = document.getElementById('ib-size');
+  const marginSlider  = document.getElementById('ib-margin');
+  const sizeVal       = document.getElementById('ib-size-val');
+  const marginVal     = document.getElementById('ib-margin-val');
+  const renderStatus  = document.getElementById('ib-render-status');
+  const formatNote    = document.getElementById('ib-format-note');
+
+  // ─── Format notes ────────────────────────────────────────────────────────────
+  const FORMAT_NOTES = {
+    png:  'Lossless. Best for graphics with transparency.',
+    jpeg: 'Lossy compression. Claim metadata embedded as XMP.',
+    webp: 'Modern format. Best quality-to-size ratio.',
+  };
+
+  // ─── Upload / drop handlers ──────────────────────────────────────────────────
+  // "Choose file" button — opens file dialog without propagating to the drop zone
+  chooseBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    fileInput.click();
+  });
+
+  // Clicking the drop zone background (not the button) also opens the dialog
+  dropZone.addEventListener('click', (e) => {
+    if (e.target !== chooseBtn) fileInput.click();
+  });
+
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('drag-over');
+  });
+
+  dropZone.addEventListener('dragleave', (e) => {
+    // Only remove class when leaving the zone entirely
+    if (!dropZone.contains(e.relatedTarget)) {
+      dropZone.classList.remove('drag-over');
+    }
+  });
+
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    const file = e.dataTransfer && e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) loadFile(file);
+  });
+
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files && fileInput.files[0]) loadFile(fileInput.files[0]);
+  });
+
+  function loadFile(file) {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      srcImage = img;
+      dropZone.hidden = true;
+      workspace.hidden = false;
+      render();
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      alert('Could not load that image file. Please try a different file.');
+    };
+    img.src = url;
+  }
+
+  // ─── Control wiring ──────────────────────────────────────────────────────────
+  document.querySelectorAll('input[name="ib-badge"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (radio.checked) { state.badge = radio.value; render(); }
+    });
+  });
+
+  document.querySelectorAll('.ib-toggle[data-variant]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ib-toggle[data-variant]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.variant = btn.dataset.variant;
+      render();
+    });
+  });
+
+  document.querySelectorAll('.ib-corner-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ib-corner-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.corner = btn.dataset.corner;
+      render();
+    });
+  });
+
+  document.querySelectorAll('.ib-toggle[data-format]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ib-toggle[data-format]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.format = btn.dataset.format;
+      if (formatNote) formatNote.textContent = FORMAT_NOTES[state.format] || '';
+    });
+  });
+
+  sizeSlider.addEventListener('input', () => {
+    state.size = Number(sizeSlider.value);
+    sizeVal.textContent = String(state.size);
+    scheduleRender();
+  });
+
+  marginSlider.addEventListener('input', () => {
+    state.margin = Number(marginSlider.value);
+    marginVal.textContent = String(state.margin);
+    scheduleRender();
+  });
+
+  document.getElementById('ib-reset-btn').addEventListener('click', () => {
+    srcImage = null;
+    fileInput.value = '';
+    dropZone.hidden = false;
+    workspace.hidden = true;
+  });
+
+  // ─── Compositing ─────────────────────────────────────────────────────────────
+
+  // Debounce slider renders to avoid flooding while dragging
+  let renderTimer = null;
+  function scheduleRender() {
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(render, 40);
+  }
+
+  /** Load an SVG string into an HTMLImageElement via object URL. */
+  function svgToImage(svgStr) {
+    return new Promise((resolve, reject) => {
+      const blob = new Blob([svgStr], { type: 'image/svg+xml' });
+      const url  = URL.createObjectURL(blob);
+      const img  = new Image();
+      img.onload  = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
+      img.src = url;
+    });
+  }
+
+  async function render() {
+    if (!srcImage) return;
+
+    // Show spinner for long renders
+    if (renderStatus) renderStatus.hidden = false;
+
+    canvas.width  = srcImage.naturalWidth;
+    canvas.height = srcImage.naturalHeight;
+    ctx.drawImage(srcImage, 0, 0);
+
+    const svgStr  = BADGES[state.badge][state.variant];
+    const badgeW  = Math.round(canvas.width * (state.size / 100));
+    const badgeH  = Math.round(badgeW * (56 / 160));
+    const marginX = Math.round(canvas.width  * (state.margin / 100));
+    const marginY = Math.round(canvas.height * (state.margin / 100));
+
+    let x = 0, y = 0;
+    switch (state.corner) {
+      case 'tl': x = marginX;                            y = marginY;                              break;
+      case 'tr': x = canvas.width  - badgeW - marginX;  y = marginY;                              break;
+      case 'bl': x = marginX;                            y = canvas.height - badgeH - marginY;     break;
+      case 'br':
+      default:   x = canvas.width  - badgeW - marginX;  y = canvas.height - badgeH - marginY;     break;
+    }
+
+    try {
+      const badgeImg = await svgToImage(svgStr);
+      // Re-draw image in case state changed during async load
+      ctx.drawImage(srcImage, 0, 0);
+      ctx.drawImage(badgeImg, x, y, badgeW, badgeH);
+    } catch (err) {
+      console.warn('[ImageBadger] Badge render failed:', err);
+    } finally {
+      if (renderStatus) renderStatus.hidden = true;
+    }
+  }
+
+  // ─── Download ─────────────────────────────────────────────────────────────────
+  document.getElementById('ib-download-btn').addEventListener('click', async () => {
+    if (!srcImage) return;
+
+    const mime = state.format === 'jpeg'
+      ? 'image/jpeg'
+      : state.format === 'webp'
+        ? 'image/webp'
+        : 'image/png';
+
+    const ext = state.format === 'jpeg' ? 'jpg' : state.format;
+    const claimSlug = state.badge === 'mbh' ? 'made-by-human' : 'shaped-by-human';
+    const filename  = `image-${claimSlug}.${ext}`;
+
+    canvas.toBlob(async (blob) => {
+      if (!blob) { alert('Could not export the canvas. Please try again.'); return; }
+
+      let finalBlob = blob;
+
+      if (state.format === 'jpeg') {
+        try {
+          const arrayBuffer = await blob.arrayBuffer();
+          const bytes = embedXmpInJpeg(new Uint8Array(arrayBuffer), buildXmp(state.badge));
+          finalBlob = new Blob([bytes], { type: 'image/jpeg' });
+        } catch (err) {
+          console.warn('[ImageBadger] XMP embed failed, downloading without metadata:', err);
+        }
+      }
+
+      const url = URL.createObjectURL(finalBlob);
+      const a   = document.createElement('a');
+      a.href     = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }, mime, 0.95);
+  });
+
+})();
+</script>

@@ -1,0 +1,432 @@
+---
+import ManifestoLayout from '../../layouts/ManifestoLayout.astro';
+import BadgeArt from '../../components/badges/BadgeArt.astro';
+import Callout from '../../components/ui/Callout.astro';
+import FaqList from '../../components/sections/FaqList.astro';
+import Button from '../../components/ui/Button.astro';
+
+const faqItems = [
+  {
+    question: 'What if I used AI for research only?',
+    answer: 'Research is allowed. You may ask an AI to summarize a topic, explain a concept, or help you brainstorm — as long as no AI-generated text, imagery, or code appears in the final artifact. Using AI to inform your work is different from having AI contribute to the work itself.',
+  },
+  {
+    question: 'Is spell-check allowed?',
+    answer: 'Yes. Tools that correct your words without generating new words are fine. Spell-check finds misspellings in what you wrote. Grammar tools suggest fixes to your own sentences. Neither generates new content — they improve yours. The test is: did an AI system decide what any part of the content is?',
+  },
+  {
+    question: 'My camera has AI processing built in — am I excluded?',
+    answer: 'No. Capture-device internal processing — smartphone ISP pipelines, computational photography, noise reduction — is explicitly permitted. The camera records what your eye saw. That is not AI-generated content.',
+  },
+  {
+    question: 'I edited an AI-generated image heavily — does it qualify?',
+    answer: 'No. If AI-generated pixel data is present in any region of the final image, the work does not qualify — regardless of how much additional editing was applied. The Made by Human mark requires that no AI-generated content appears, period. Transformation does not erase origin.',
+  },
+  {
+    question: 'Can I use both badges on the same project?',
+    answer: 'No. One project, one mark — or none. Made by Human and Shaped by Human are mutually exclusive claims. Choose the one that accurately describes the whole work.',
+  },
+  {
+    question: 'What about AI used to write tests or documentation for my code?',
+    answer: 'The badge applies to the artifact as a whole. If the artifact includes the documentation and the documentation was AI-generated, the badge does not apply to the bundle. If documentation is separate and not claimed under the badge, you may apply the badge to the code independently — assuming no AI-generated code is present.',
+  },
+];
+
+const mediums = [
+  {
+    name: 'Text',
+    allowed: 'Editing and revising your own prose. Using a grammar tool to fix punctuation. Research via AI that you then write about in your own words.',
+    notAllowed: 'AI-drafted paragraphs adopted verbatim or with light edits. AI translation of the final text. AI-generated summaries published as your prose.',
+  },
+  {
+    name: 'Images',
+    allowed: 'Traditional photography, painting, drawing, and digital illustration. Deterministic filters, color grading, and effects you apply and control.',
+    notAllowed: 'Generative fill, AI inpainting, AI image synthesis. AI upscaling that invents pixel detail not present in the source.',
+  },
+  {
+    name: 'Music & Audio',
+    allowed: 'Digital production, synthesis, and composition using tools you control. Recording, editing, and mixing your own performances.',
+    notAllowed: 'AI-composed melodies, harmonies, or chord progressions. AI voice generation or voice transformation. AI-generated beats or samples.',
+  },
+  {
+    name: 'Video',
+    allowed: 'Shooting, editing, color grading, and compositing. Motion graphics you design. Standard CGI rendered from your own models.',
+    notAllowed: 'AI-generated scenes or characters. Deepfake insertions. AI-synthesized voiceover or lip-sync.',
+  },
+  {
+    name: 'Code',
+    allowed: 'Manual coding. IDE refactoring tools that restructure your code without generating new logic. Linters and formatters.',
+    notAllowed: 'AI-written functions or classes, regardless of review depth. Copilot suggestions adopted verbatim. AI-generated tests or documentation included in the artifact.',
+  },
+];
+---
+
+<ManifestoLayout
+  title="Made by Human — The Gold Standard"
+  description="The Made by Human self-declaration mark: no AI-generated or AI-transformed content in this work. Definition, allowed/not-allowed rules, and per-medium examples."
+>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PAGE HEADER
+  ══════════════════════════════════════════════════════════════ -->
+  <div class="page-header">
+    <div class="page-header-inner container">
+      <div class="page-header-text">
+        <span class="tier-label tier-label--gold">Gold Standard</span>
+        <h1 class="page-title">Made by Human</h1>
+        <p class="page-subtitle">
+          No AI-generated or AI-transformed content in this work.
+        </p>
+        <a href="/tools" class="get-badge-link">Ready to declare? Get the badge &rarr;</a>
+      </div>
+      <div class="page-header-badge">
+        <BadgeArt badge="madeByHuman" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       THE CLAIM
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="content-section">
+    <div class="container">
+      <div class="prose-wide">
+
+        <h2>What does this badge mean?</h2>
+        <p>
+          The creator attests that <strong>no AI-generated or AI-transformed content appears in the artifact</strong>. This is a bright-line claim with no grey zone: either no AI output is present, or the badge does not apply.
+        </p>
+        <p>
+          The line is <em>generative contribution</em>, not "AI anywhere near the process." You may use AI for research, planning, critique, and brainstorming — as long as none of that AI output ends up in the final work.
+        </p>
+        <p>
+          Definition: the creator attests that no AI-generated or AI-transformed content appears in the artifact.
+        </p>
+
+        <Callout type="tip" title="The test">
+          <em>Did an AI system decide what any part of the content is?</em> If yes, this badge does not apply.
+        </Callout>
+
+        <!-- ALLOWED / NOT ALLOWED -->
+        <h2>What&rsquo;s allowed — and what&rsquo;s not</h2>
+
+        <div class="allowed-grid">
+          <div class="allowed-col allowed-col--yes">
+            <h3 class="allowed-heading allowed-heading--yes">
+              <span class="allowed-icon" aria-hidden="true">&#10003;</span> Allowed
+            </h3>
+            <ul class="allowed-list">
+              <li>AI for research, brainstorming, planning, or critique — as long as no AI output appears in the final work</li>
+              <li>Spell-check and grammar tools correcting the author&rsquo;s own words</li>
+              <li>Camera / smartphone internal image processing (ISP pipelines, computational photography)</li>
+              <li>Deterministic filters and effects the author applies and controls</li>
+              <li>Asking an AI a factual question — as long as you write the answer yourself</li>
+            </ul>
+          </div>
+          <div class="allowed-col allowed-col--no">
+            <h3 class="allowed-heading allowed-heading--no">
+              <span class="allowed-icon" aria-hidden="true">&#10007;</span> Not allowed
+            </h3>
+            <ul class="allowed-list">
+              <li>Any AI-generated text, image regions, audio, video, or code in the artifact</li>
+              <li>AI rewriting, paraphrasing, or &ldquo;enhancing&rdquo; that substitutes generated content</li>
+              <li>Generative fill or AI inpainting that invents image content</li>
+              <li>AI upscaling that invents pixel detail</li>
+              <li>AI autocomplete that writes sentences for you, adopted verbatim</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- PER-MEDIUM -->
+        <h2>Per-medium guidance</h2>
+        <div class="medium-grid">
+          {mediums.map((m) => (
+            <div class="medium-item">
+              <h4 class="medium-name">{m.name}</h4>
+              <div class="medium-row">
+                <span class="medium-icon medium-icon--yes" aria-label="Allowed">&#10003;</span>
+                <p class="medium-text"><strong>Allowed:</strong> {m.allowed}</p>
+              </div>
+              <div class="medium-row">
+                <span class="medium-icon medium-icon--no" aria-label="Not allowed">&#10007;</span>
+                <p class="medium-text"><strong>Not allowed:</strong> {m.notAllowed}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <Callout type="note" title="Self-declaration mark">
+          This badge is not a certification. It is a self-declaration mark — a promise you make to your audience, with a precisely defined meaning. No authority verifies or endorses your claim. The value is in the precision of the promise.
+        </Callout>
+
+        <!-- HOW TO DISPLAY -->
+        <h2>How to display it</h2>
+        <p>
+          Use the tools below to add the mark to your work — no account required.
+        </p>
+        <div class="how-to-actions">
+          <Button href="/tools" variant="primary" size="md">Open the tools &rarr;</Button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       FAQ
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="content-section faq-section">
+    <div class="container">
+      <h2 class="faq-heading">Frequently asked</h2>
+      <div class="faq-wrap">
+        <FaqList items={faqItems} />
+      </div>
+    </div>
+  </section>
+
+</ManifestoLayout>
+
+<style>
+  .container {
+    max-width: var(--container-content);
+    margin: 0 auto;
+    padding: 0 var(--space-8);
+  }
+
+  /* ── Page header ──────────────────────────────────────────────── */
+  .page-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-16) 0;
+  }
+
+  .page-header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .tier-label {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-3);
+  }
+
+  .tier-label--gold { color: var(--color-ochre); }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-4xl), 6vw, var(--text-6xl));
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-4);
+    line-height: 1.05;
+  }
+
+  .page-subtitle {
+    font-size: var(--text-xl);
+    color: var(--color-ink-muted);
+    line-height: 1.55;
+    margin: 0 0 var(--space-5);
+    max-width: 52ch;
+  }
+
+  .get-badge-link {
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--color-coral);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .get-badge-link:hover { color: var(--color-clay); }
+
+  /* ── Content section ──────────────────────────────────────────── */
+  .content-section {
+    padding: var(--space-16) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .prose-wide {
+    max-width: 800px;
+  }
+
+  .prose-wide h2 {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-2xl), 3vw, var(--text-3xl));
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: var(--space-12) 0 var(--space-5);
+    letter-spacing: -0.01em;
+    border-bottom: none;
+  }
+
+  .prose-wide h2:first-child { margin-top: 0; }
+
+  .prose-wide p {
+    font-size: var(--text-lg);
+    line-height: 1.78;
+    color: var(--color-ink-muted);
+    margin-bottom: var(--space-5);
+  }
+
+  .prose-wide strong { color: var(--color-ink); font-weight: 600; }
+  .prose-wide em { font-style: italic; }
+
+  .prose-wide a { color: var(--color-coral); }
+  .prose-wide a:hover { color: var(--color-clay); }
+
+  /* Allowed grid */
+  .allowed-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    margin: var(--space-6) 0 var(--space-10);
+  }
+
+  .allowed-col {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid;
+  }
+
+  .allowed-col--yes {
+    background: color-mix(in srgb, var(--color-moss) 6%, transparent);
+    border-color: color-mix(in srgb, var(--color-moss) 25%, transparent);
+  }
+
+  .allowed-col--no {
+    background: color-mix(in srgb, var(--color-coral) 5%, transparent);
+    border-color: color-mix(in srgb, var(--color-coral) 20%, transparent);
+  }
+
+  .allowed-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-4);
+    border-bottom: none;
+  }
+
+  .allowed-heading--yes { color: var(--color-moss); }
+  .allowed-heading--no  { color: var(--color-coral); }
+
+  .allowed-icon { font-size: var(--text-lg); font-weight: 700; }
+
+  .allowed-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .allowed-list li {
+    font-size: var(--text-sm);
+    line-height: 1.62;
+    color: var(--color-ink);
+    padding-left: var(--space-4);
+    position: relative;
+  }
+
+  .allowed-list li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--color-ink-muted);
+  }
+
+  /* Per-medium grid */
+  .medium-grid {
+    display: flex;
+    flex-direction: column;
+    margin: var(--space-5) 0 var(--space-10);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .medium-item {
+    padding: var(--space-5) var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-paper);
+  }
+
+  .medium-item:last-child { border-bottom: none; }
+
+  .medium-name {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-3);
+  }
+
+  .medium-row {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+    align-items: flex-start;
+  }
+
+  .medium-icon {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .medium-icon--yes { color: var(--color-moss); }
+  .medium-icon--no  { color: var(--color-coral); }
+
+  .medium-text {
+    font-size: var(--text-sm);
+    line-height: 1.62;
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  .medium-text strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .how-to-actions {
+    margin-top: var(--space-6);
+  }
+
+  /* FAQ */
+  .faq-section { background: var(--color-surface); }
+
+  .faq-heading {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-2xl), 3vw, var(--text-3xl));
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-8);
+  }
+
+  .faq-wrap { max-width: 760px; }
+
+  @media (max-width: 768px) {
+    .page-header-inner {
+      grid-template-columns: 1fr;
+    }
+    .page-header-badge {
+      order: -1;
+    }
+    .allowed-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

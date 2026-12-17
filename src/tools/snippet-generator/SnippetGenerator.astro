@@ -1,0 +1,375 @@
+---
+// SnippetGenerator — generates ready-to-paste HTML or Markdown snippets.
+// Includes badge image, link to the standard, and machine-readable meta tag.
+// Runs entirely in the browser.
+const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? 'madebyhuman.world';
+---
+
+<div class="snippet-gen" id="snippet-generator-tool">
+
+  <!-- Controls -->
+  <div class="sg-controls">
+    <!-- Badge -->
+    <fieldset class="sg-fieldset">
+      <legend class="sg-legend">Badge</legend>
+      <div class="sg-radio-group">
+        <label class="sg-radio-label">
+          <input type="radio" name="sg-badge" value="mbh" checked class="sg-radio" />
+          <span>Made by Human</span>
+        </label>
+        <label class="sg-radio-label">
+          <input type="radio" name="sg-badge" value="sbh" class="sg-radio" />
+          <span>Shaped by Human</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Format -->
+    <fieldset class="sg-fieldset">
+      <legend class="sg-legend">Output format</legend>
+      <div class="sg-btn-group">
+        <button type="button" class="sg-toggle active" data-format="html">HTML</button>
+        <button type="button" class="sg-toggle" data-format="markdown">Markdown</button>
+        <button type="button" class="sg-toggle" data-format="meta">Meta tag</button>
+        <button type="button" class="sg-toggle" data-format="jsonld">JSON-LD</button>
+      </div>
+    </fieldset>
+
+    <!-- Variant (only for HTML / Markdown) -->
+    <fieldset class="sg-fieldset sg-variant-row" id="sg-variant-row">
+      <legend class="sg-legend">Badge style</legend>
+      <div class="sg-btn-group">
+        <button type="button" class="sg-toggle active" data-variant="light">Light</button>
+        <button type="button" class="sg-toggle" data-variant="dark">Dark</button>
+        <button type="button" class="sg-toggle" data-variant="mono">Mono</button>
+      </div>
+    </fieldset>
+
+    <!-- Size (only for HTML) -->
+    <div class="sg-fieldset sg-size-row" id="sg-size-row">
+      <label class="sg-legend" for="sg-size">Display width — <span id="sg-size-val">160</span>px</label>
+      <input type="range" id="sg-size" min="80" max="320" step="8" value="160" class="sg-range" />
+    </div>
+  </div>
+
+  <!-- Output -->
+  <div class="sg-output-wrap">
+    <div class="sg-output-header">
+      <span class="sg-output-label" id="sg-output-label">HTML snippet</span>
+      <button type="button" class="sg-copy-btn" id="sg-copy-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy
+      </button>
+    </div>
+    <pre class="sg-code" id="sg-code"><code id="sg-output"></code></pre>
+  </div>
+
+  <p class="sg-hint">
+    The HTML and Markdown snippets link to the standard and embed a machine-readable
+    attribution claim in the <code>alt</code> text. The Meta tag and JSON-LD options
+    are for use in page <code>&lt;head&gt;</code> elements.
+  </p>
+</div>
+
+<style>
+  .snippet-gen {
+    font-family: var(--font-body);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .sg-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .sg-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .sg-legend {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-ink);
+    margin-bottom: var(--space-2);
+    display: block;
+  }
+
+  .sg-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .sg-radio-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    cursor: pointer;
+  }
+
+  .sg-radio { accent-color: var(--color-coral); }
+
+  .sg-btn-group {
+    display: flex;
+    gap: var(--space-1);
+    flex-wrap: wrap;
+  }
+
+  .sg-toggle {
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-paper);
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .sg-toggle.active,
+  .sg-toggle:hover {
+    background: var(--color-coral);
+    border-color: var(--color-coral);
+    color: white;
+  }
+
+  .sg-range {
+    width: 160px;
+    accent-color: var(--color-coral);
+    display: block;
+    margin-top: var(--space-1);
+  }
+
+  /* Output */
+  .sg-output-wrap {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .sg-output-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-5);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .sg-output-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-ink-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .sg-copy-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    padding: var(--space-1-5, 6px) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-paper);
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .sg-copy-btn:hover {
+    background: var(--color-coral);
+    border-color: var(--color-coral);
+    color: white;
+  }
+
+  .sg-copy-btn.copied {
+    background: var(--color-moss);
+    border-color: var(--color-moss);
+    color: white;
+  }
+
+  .sg-code {
+    margin: 0;
+    padding: var(--space-5);
+    background: var(--color-paper);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    color: var(--color-ink);
+    white-space: pre;
+    tab-size: 2;
+  }
+
+  .sg-hint {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .sg-hint code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--color-surface);
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-sm);
+    color: var(--color-coral);
+  }
+</style>
+
+<script define:vars={{ siteUrl }}>
+(function () {
+  const BASE_URL = `https://${siteUrl}`;
+
+  const BADGE_URLS = {
+    mbh: {
+      light: `${BASE_URL}/badges/made-by-human-light.svg`,
+      dark:  `${BASE_URL}/badges/made-by-human-dark.svg`,
+      mono:  `${BASE_URL}/badges/made-by-human-mono.svg`,
+    },
+    sbh: {
+      light: `${BASE_URL}/badges/shaped-by-human-light.svg`,
+      dark:  `${BASE_URL}/badges/shaped-by-human-dark.svg`,
+      mono:  `${BASE_URL}/badges/shaped-by-human-mono.svg`,
+    },
+  };
+
+  const BADGE_LABELS = {
+    mbh: { alt: 'Made by Human', claim: 'made-by-human', page: `${BASE_URL}/badges/made-by-human`, standard: `${BASE_URL}/standard/v1.0#made-by-human` },
+    sbh: { alt: 'Shaped by Human', claim: 'shaped-by-human', page: `${BASE_URL}/badges/shaped-by-human`, standard: `${BASE_URL}/standard/v1.0#shaped-by-human` },
+  };
+
+  let state = { badge: 'mbh', format: 'html', variant: 'light', size: 160 };
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function generate() {
+    const { badge, format, variant, size } = state;
+    const b = BADGE_LABELS[badge];
+    const imgUrl = BADGE_URLS[badge][variant];
+
+    if (format === 'html') {
+      return [
+        `<!-- ${b.alt} — madebyhuman.world -->`,
+        `<a href="${escapeHtml(b.page)}" rel="noopener" target="_blank">`,
+        `  <img`,
+        `    src="${escapeHtml(imgUrl)}"`,
+        `    alt="${escapeHtml(b.alt)} | ${escapeHtml(b.standard)}"`,
+        `    width="${size}"`,
+        `    height="${Math.round(size * 56 / 160)}"`,
+        `    loading="lazy"`,
+        `  />`,
+        `</a>`,
+        `<meta name="attribution" content="${escapeHtml(b.claim)}; standard=${escapeHtml(b.standard)}" />`,
+      ].join('\n');
+    }
+
+    if (format === 'markdown') {
+      return `[![${b.alt} | ${b.standard}](${imgUrl})](${b.page})`;
+    }
+
+    if (format === 'meta') {
+      return `<meta name="attribution" content="${escapeHtml(b.claim)}; standard=${escapeHtml(b.standard)}" />`;
+    }
+
+    if (format === 'jsonld') {
+      const ld = {
+        '@context': 'https://madebyhuman.world/ns/1.0/',
+        '@type': 'AttributionClaim',
+        claim: b.claim,
+        standardUrl: b.standard,
+      };
+      return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n<\/script>`;
+    }
+
+    return '';
+  }
+
+  const OUTPUT_LABELS = {
+    html: 'HTML snippet',
+    markdown: 'Markdown snippet',
+    meta: 'HTML meta tag',
+    jsonld: 'JSON-LD structured data',
+  };
+
+  function update() {
+    const code = document.getElementById('sg-output');
+    const label = document.getElementById('sg-output-label');
+    const variantRow = document.getElementById('sg-variant-row');
+    const sizeRow = document.getElementById('sg-size-row');
+
+    code.textContent = generate();
+    label.textContent = OUTPUT_LABELS[state.format] || '';
+
+    const showVariant = state.format === 'html' || state.format === 'markdown';
+    const showSize = state.format === 'html';
+    variantRow.style.display = showVariant ? '' : 'none';
+    sizeRow.style.display = showSize ? '' : 'none';
+  }
+
+  document.querySelectorAll('input[name="sg-badge"]').forEach((r) => {
+    r.addEventListener('change', () => { state.badge = r.value; update(); });
+  });
+
+  document.querySelectorAll('.sg-toggle[data-format]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sg-toggle[data-format]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.format = btn.dataset.format;
+      update();
+    });
+  });
+
+  document.querySelectorAll('.sg-toggle[data-variant]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sg-toggle[data-variant]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.variant = btn.dataset.variant;
+      update();
+    });
+  });
+
+  const sizeSlider = document.getElementById('sg-size');
+  const sizeVal    = document.getElementById('sg-size-val');
+  sizeSlider.addEventListener('input', () => {
+    state.size = +sizeSlider.value;
+    sizeVal.textContent = state.size;
+    update();
+  });
+
+  document.getElementById('sg-copy-btn').addEventListener('click', function () {
+    const text = document.getElementById('sg-output').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      this.textContent = 'Copied!';
+      this.classList.add('copied');
+      setTimeout(() => {
+        this.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy';
+        this.classList.remove('copied');
+      }, 2000);
+    });
+  });
+
+  update();
+})();
+</script>
